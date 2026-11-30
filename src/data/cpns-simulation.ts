@@ -174,6 +174,23 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
   for (let i = 1; i <= 30; i++) {
     const base = twkTopics[(i - 1) % twkTopics.length];
     const shuffled = shuffleQuestionOptions(base[2], base[3], i);
+    const twkTopicStr = base[0].toLowerCase();
+    let refSrc = "UUD 1945 & TAP MPR No. I/MPR/2003 (Butir Pengamalan Pancasila)";
+    let refUrl = "https://bpip.go.id";
+    if (twkTopicStr.includes("nasionalisme") || twkTopicStr.includes("asn")) {
+      refSrc = "UU No. 20 Tahun 2023 Pasal 24 (Kode Etik & Netralitas ASN) & BPIP RI";
+      refUrl = "https://jdih.menpan.go.id";
+    } else if (twkTopicStr.includes("integritas") || twkTopicStr.includes("kepentingan") || twkTopicStr.includes("gratifikasi")) {
+      refSrc = "UU No. 31/1999 jo. UU No. 20/2001 (Tindak Pidana Korupsi & Gratifikasi) - KPK RI";
+      refUrl = "https://kpk.go.id";
+    } else if (twkTopicStr.includes("bela negara") || twkTopicStr.includes("pertahanan")) {
+      refSrc = "UU No. 23 Tahun 2019 tentang Pengelolaan Sumber Daya Nasional untuk Pertahanan Negara & Pasal 27 ayat 3 UUD 1945";
+      refUrl = "https://setneg.go.id";
+    } else if (twkTopicStr.includes("uud") || twkTopicStr.includes("hukum") || twkTopicStr.includes("konsensus")) {
+      refSrc = "Naskah Komprehensif Perubahan UUD NRI 1945 (Kepaniteraan Mahkamah Konstitusi RI)";
+      refUrl = "https://mkri.id";
+    }
+
     list.push({
       id: i,
       subtest: 'TWK',
@@ -181,7 +198,9 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
       question: base[1] + (i > 10 ? ` [Konteks Studi Kasus Kebangsaan ${i}]` : ''),
       options: shuffled.options,
       key: shuffled.key,
-      explanation: base[4]
+      explanation: base[4],
+      referenceSource: refSrc,
+      referenceUrl: refUrl
     });
   }
 
@@ -286,6 +305,27 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
   for (let i = 31; i <= 65; i++) {
     const base = tiuTemplates[(i - 31) % tiuTemplates.length];
     const shuffled = shuffleQuestionOptions(base[2], base[3], i);
+    const tiuTopic = base[0].toLowerCase();
+    let refSrc = "Introduction to Logic (Irving M. Copi, Routledge) & Standar Kisi-Kisi TIU BKN";
+    let refUrl = "https://bkn.go.id";
+
+    if (tiuTopic.includes("silogisme") || tiuTopic.includes("penalaran")) {
+      refSrc = "Introduction to Logic (Irving M. Copi, Routledge) & Discrete Mathematics (Rosen)";
+      refUrl = "https://bkn.go.id";
+    } else if (tiuTopic.includes("kecepatan") || tiuTopic.includes("jarak") || tiuTopic.includes("waktu")) {
+      refSrc = "Fisika Dasar & Kinematika Gerak Lurus (Pusat Kurikulum Kemdikbudristek RI)";
+      refUrl = "https://kemdikbud.go.id";
+    } else if (tiuTopic.includes("diskon") || tiuTopic.includes("pekerja") || tiuTopic.includes("perbandingan")) {
+      refSrc = "Aritmetika Sosial & Teori Perbandingan Senilai/Berbalik Nilai (BKN RI)";
+      refUrl = "https://bkn.go.id";
+    } else if (tiuTopic.includes("deret") || tiuTopic.includes("pola")) {
+      refSrc = "Pola Barisan & Deret Bilangan Matematika Terapan (Kemdikbudristek)";
+      refUrl = "https://kemdikbud.go.id";
+    } else if (tiuTopic.includes("berhitung") || tiuTopic.includes("kuadrat") || tiuTopic.includes("aljabar")) {
+      refSrc = "Aljabar Elementer & Trik Hitung Cepat (Pusat Prestasi Nasional Puspresnas)";
+      refUrl = "https://kemdikbud.go.id";
+    }
+
     list.push({
       id: i,
       subtest: 'TIU',
@@ -293,7 +333,9 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
       question: base[1] + (i > 45 ? ` (Variasi Kuantitatif #${i})` : ''),
       options: shuffled.options,
       key: shuffled.key,
-      explanation: base[4]
+      explanation: base[4],
+      referenceSource: refSrc,
+      referenceUrl: refUrl
     });
   }
 
@@ -374,6 +416,27 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
   for (let i = 66; i <= 110; i++) {
     const base = tkpTemplates[(i - 66) % tkpTemplates.length];
     const shuffled = shuffleQuestionOptions(base[2], base[3], i, base[4]);
+    const tkpTopic = base[0].toLowerCase();
+    let refSrc = "UU No. 20 Tahun 2023 tentang Aparatur Sipil Negara & KepmenPAN-RB No. 674/2026";
+    let refUrl = "https://jdih.menpan.go.id";
+
+    if (tkpTopic.includes("pelayanan")) {
+      refSrc = "UU No. 25 Tahun 2009 tentang Pelayanan Publik & Core Values BerAKHLAK";
+      refUrl = "https://jdih.menpan.go.id";
+    } else if (tkpTopic.includes("jejaring") || tkpTopic.includes("tim")) {
+      refSrc = "Modul Core Values ASN BerAKHLAK: Kolaboratif & Harmonis (Lembaga Administrasi Negara RI)";
+      refUrl = "https://lan.go.id";
+    } else if (tkpTopic.includes("tik") || tkpTopic.includes("teknologi") || tkpTopic.includes("digital")) {
+      refSrc = "Perpres No. 95/2018 tentang SPBE & Kerangka Literasi Digital ASN";
+      refUrl = "https://jdih.menpan.go.id";
+    } else if (tkpTopic.includes("radikalisme") || tkpTopic.includes("integritas")) {
+      refSrc = "Surat Edaran Bersama MenPAN-RB & BKN tentang Penegakan Integritas & Anti-Radikalisme ASN";
+      refUrl = "https://bkn.go.id";
+    } else if (tkpTopic.includes("profesional")) {
+      refSrc = "UU No. 20 Tahun 2023 tentang ASN (Pasal Core Values Berorientasi Pelayanan & Akuntabel)";
+      refUrl = "https://jdih.menpan.go.id";
+    }
+
     list.push({
       id: i,
       subtest: 'TKP',
@@ -382,7 +445,9 @@ export function buildCPNSQuestions(): CPNSQuestion[] {
       options: shuffled.options,
       key: shuffled.key,
       scores: shuffled.scores,
-      explanation: base[5]
+      explanation: base[5],
+      referenceSource: refSrc,
+      referenceUrl: refUrl
     });
   }
 

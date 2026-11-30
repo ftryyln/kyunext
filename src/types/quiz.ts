@@ -22,6 +22,8 @@ export interface QuizQuestion {
   audioScript?: string; // Transkrip suara untuk soal Listening TOEFL
   passageTitle?: string; // Judul teks bacaan untuk soal Reading TOEFL
   passageBody?: string; // Isi teks bacaan untuk soal Reading TOEFL
+  referenceSource?: string; // Buku / Literatur rujukan soal
+  referenceUrl?: string; // Tautan web rujukan
 }
 
 export interface QuizState {

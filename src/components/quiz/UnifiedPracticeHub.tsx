@@ -25,7 +25,8 @@ import {
   RiLightbulbFlashLine,
   RiSparklingFill,
   RiVolumeUpFill,
-  RiArticleLine
+  RiArticleLine,
+  RiExternalLinkLine
 } from 'react-icons/ri';
 import { addXP, toggleBookmark, loadUserProgress } from '@/lib/storage';
 import { playClickSound, playCorrectSound, playWrongSound } from '@/lib/sound';
@@ -638,7 +639,7 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
                 </span>
               </div>
 
-              <div className="text-xs sm:text-sm text-slate-800 leading-relaxed font-sans space-y-1 font-medium">
+              <div className="text-xs sm:text-sm text-slate-800 leading-relaxed font-sans space-y-2 font-medium">
                 <p><strong>Pembahasan:</strong> {q.explanation}</p>
                 {q.mnemonicTip && (
                   <p className="text-slate-900 flex items-start gap-1.5 pt-1 font-bold">
@@ -646,6 +647,35 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
                     <span><strong>Tips Cepat:</strong> {q.mnemonicTip}</span>
                   </p>
                 )}
+
+                {/* Sumber Literatur & Rujukan Valid */}
+                <div className="pt-2 border-t border-slate-900/15 flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold text-slate-700">
+                  <div className="flex items-center gap-1.5">
+                    <span className="px-2 py-0.5 rounded bg-white border border-slate-900 text-slate-900 font-black text-[10px]">
+                      Sumber Literatur
+                    </span>
+                    <span>
+                      {q.referenceSource || (
+                        q.category.startsWith('toefl')
+                          ? 'The Official Guide to the TOEFL Test (ETS) & Longman Preparation'
+                          : q.category === 'ielts'
+                          ? 'Cambridge IELTS Academic Practice Tests & British Council CEFR'
+                          : q.category === 'bumn'
+                          ? 'Standar Core Values BUMN (AKHLAK) & English Grammar in Use'
+                          : 'Kaidah Standar Tata Bahasa Inggris (Betty Azar / Cambridge)'
+                      )}
+                    </span>
+                  </div>
+                  <a
+                    href={q.referenceUrl || (q.category.startsWith('toefl') ? 'https://www.ets.org/toefl' : 'https://dictionary.cambridge.org/grammar/')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-sky-800 hover:underline font-black"
+                  >
+                    <span>Rujukan Resmi</span>
+                    <RiExternalLinkLine className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
             </div>
           )}

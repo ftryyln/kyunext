@@ -127,16 +127,16 @@ export function LandingPerkenalan({ onSelectLanguageAndEnter, onEnterCPNS }: Lan
             </div>
 
             <div 
-              onClick={() => scrollTo('language-selection')}
+              onClick={() => onSelectLanguageAndEnter('en')}
               className="p-5 rounded-3xl bg-sky-200 border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#26324b] text-center hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer"
             >
               <span className="block text-3xl sm:text-5xl font-black text-slate-900 font-display">
-                4
+                17+
               </span>
               <span className="text-xs sm:text-sm font-black text-slate-900 mt-1 block font-display">
-                Bahasa Dunia
+                Web Referensi
               </span>
-              <span className="text-[11px] font-bold text-slate-700">Inggris, Jepang, Korea, Jerman</span>
+              <span className="text-[11px] font-bold text-slate-700">100% Gratis &amp; Resmi</span>
             </div>
           </div>
 

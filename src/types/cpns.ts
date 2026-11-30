@@ -9,6 +9,8 @@ export interface CPNSQuestion {
   key: string; // 'A' | 'B' | 'C' | 'D' | 'E'
   scores?: Record<string, number>; // For TKP: { A: 2, B: 5, C: 3, D: 4, E: 1 }
   explanation: string;
+  referenceSource?: string; // Buku / Regulasi / Dokumen Rujukan
+  referenceUrl?: string; // Tautan resmi
 }
 
 export interface CPNSScores {

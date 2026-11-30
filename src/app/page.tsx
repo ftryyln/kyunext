@@ -17,6 +17,8 @@ import { UpcomingLanguageView } from '@/components/language/UpcomingLanguageView
 import { UserNotesModal } from '@/components/notes/UserNotesModal';
 import { FloatingNotesButton } from '@/components/notes/FloatingNotesButton';
 import { UserNotesSection } from '@/components/notes/UserNotesSection';
+import { ExternalResourcesHub } from '@/components/resources/ExternalResourcesHub';
+import { StudyEncyclopediaHub } from '@/components/materials/StudyEncyclopediaHub';
 import { languageTracks } from '@/data/languages';
 
 import { 
@@ -305,10 +307,24 @@ export default function HomePage() {
                   </button>
                   <button
                     type="button"
+                    onClick={() => scrollTo('study-encyclopedia', 'learning')}
+                    className="px-2.5 py-1 rounded-xl bg-amber-200 border border-slate-900 hover:bg-amber-300 text-slate-900 font-black shadow-[1px_1px_0px_0px_#26324b]"
+                  >
+                    Buku Materi Wawasan
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => scrollTo('latihan-soal', 'exams')}
                     className="px-2.5 py-1 rounded-xl bg-yellow-300 border border-slate-900 hover:bg-yellow-400 text-slate-900 font-black shadow-[1px_1px_0px_0px_#26324b]"
                   >
                     Bank 330+ Soal
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => scrollTo('external-resources', 'all')}
+                    className="px-2.5 py-1 rounded-xl bg-sky-200 border border-slate-900 hover:bg-sky-300 text-slate-900 font-black shadow-[1px_1px_0px_0px_#26324b]"
+                  >
+                    Web Belajar Gratis
                   </button>
                 </div>
               )}
@@ -382,6 +398,9 @@ export default function HomePage() {
 
                     {/* Modul 8: Catatan Belajar Pribadi (Local Storage) */}
                     <UserNotesSection onOpenFullModal={() => setNotesModalOpen(true)} />
+
+                    {/* Modul 9: Ensiklopedia Materi & Wawasan (TWK, TIU, TKP, TOEFL Reading & AWL) */}
+                    <StudyEncyclopediaHub />
                   </section>
                 )}
 
@@ -448,6 +467,9 @@ export default function HomePage() {
                     </div>
                   </section>
                 )}
+
+                {/* Modul Referensi Belajar Eksternal & Simulasi Gratis */}
+                <ExternalResourcesHub />
 
               </div>
             )}
