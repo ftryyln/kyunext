@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400..700&family=Outfit:wght@400..900&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-brand: "Fredoka", "Outfit", system-ui, sans-serif;
+  --color-border: #26324b;
+}
+
+body {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 2px, transparent 2px);
+  background-size: 24px 24px;
+  color: #1e293b;
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-brand);
+}
+
+/* Neo-Brutalist Pop Utilities (as in cerpen-project) */
+.card-pop {
+  background-color: #ffffff;
+  border: 3px solid #26324b;
+  border-radius: 1.5rem;
+  box-shadow: 6px 6px 0px 0px #26324b;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-pop:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #26324b;
+}
+
+.btn-pop {
+  border: 3px solid #26324b;
+  box-shadow: 4px 4px 0px 0px #26324b;
+  transition: all 0.15s ease-in-out;
+  font-weight: 800;
+}
+
+.btn-pop:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px 0px #26324b;
+}
+
+.btn-pop:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px 0px #26324b;
+}
+
+.badge-pop {
+  border: 2px solid #26324b;
+  box-shadow: 2px 2px 0px 0px #26324b;
+  font-weight: 800;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border: 2px solid #26324b;
+  border-radius: 9999px;
+}
