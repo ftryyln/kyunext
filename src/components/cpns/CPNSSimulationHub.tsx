@@ -1113,7 +1113,7 @@ export function CPNSSimulationHub() {
       {/* ================= SECTION 5: RANGKUMAN MATERI WAWASAN ================= */}
       {activeTab === 'materi' && (
         <div className="space-y-6">
-          <StudyEncyclopediaHub />
+          <StudyEncyclopediaHub scope="cpns" />
         </div>
       )}
     </section>

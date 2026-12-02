@@ -22,12 +22,12 @@ import { languageTracks } from '@/data/languages';
 interface HeaderProps {
   currentView?: 'landing' | 'learn' | 'cpns';
   onNavigateHome?: () => void;
-  onEnterLearn?: (langId?: string) => void;
+  onEnterLearn?: (langId?: string, tab?: 'learning' | 'exams') => void;
   onEnterCPNS?: () => void;
   currentLanguageId?: string;
   onSelectLanguage?: (id: string) => void;
-  activeCategoryTab?: 'all' | 'learning' | 'exams';
-  onSelectCategoryTab?: (tab: 'all' | 'learning' | 'exams') => void;
+  activeCategoryTab?: 'learning' | 'exams';
+  onSelectCategoryTab?: (tab: 'learning' | 'exams') => void;
 }
 
 export function Header({
@@ -37,7 +37,7 @@ export function Header({
   onEnterCPNS,
   currentLanguageId: propLanguageId = 'en',
   onSelectLanguage: propOnSelectLanguage,
-  activeCategoryTab = 'all',
+  activeCategoryTab = 'learning',
   onSelectCategoryTab
 }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -64,9 +64,14 @@ export function Header({
     if (next) playClickSound();
   };
 
-  const handleLearnNav = (sectionId: string, tab: 'learning' | 'exams') => {
+  const handleLearnNav = (tab: 'learning' | 'exams') => {
     playClickSound();
     setMobileMenuOpen(false);
+
+    if (currentView !== 'learn' && onEnterLearn) {
+      onEnterLearn('en', tab);
+      return;
+    }
 
     if (currentLanguageId !== 'en' && propOnSelectLanguage) {
       propOnSelectLanguage('en');
@@ -75,13 +80,6 @@ export function Header({
     if (onSelectCategoryTab) {
       onSelectCategoryTab(tab);
     }
-
-    setTimeout(() => {
-      const el = document.getElementById(sectionId);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-    }, 60);
   };
 
   const handleLogoClick = () => {
@@ -132,50 +130,67 @@ export function Header({
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-2.5">
             {currentView === 'landing' ? (
-              // Navigation for Landing View (Fokus pada 2 Bagian Utama: CPNS & Bahasa Inggris)
+              // Navigation for Landing View (3 Halaman Utama Terpisah)
               <>
                 <button 
                   type="button"
-                  onClick={() => onEnterCPNS && onEnterCPNS()}
-                  className="px-3.5 py-2 rounded-2xl border-2 border-slate-900 bg-emerald-300 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition-all cursor-pointer shadow-[2px_2px_0px_0px_#26324b]"
+                  onClick={() => handleLearnNav('learning')}
+                  className="btn-pop px-4 py-2 rounded-2xl bg-yellow-300 hover:bg-yellow-400 border-[3px] border-slate-900 text-slate-900 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
                 >
-                  <RiSparklingFill className="w-4 h-4 inline mr-1" />
-                  <span>Latihan SKD CPNS (110)</span>
+                  <RiBookOpenLine className="w-4 h-4 text-slate-900" />
+                  <span>Materi Inggris</span>
                 </button>
 
                 <button 
                   type="button"
-                  onClick={() => onEnterLearn && onEnterLearn('en')}
-                  className="btn-pop px-4 py-2 rounded-2xl bg-yellow-400 hover:bg-yellow-300 border-[3px] border-slate-900 text-slate-900 text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
+                  onClick={() => handleLearnNav('exams')}
+                  className="btn-pop px-4 py-2 rounded-2xl bg-pink-400 hover:bg-pink-500 border-[3px] border-slate-900 text-white text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
                 >
-                  <RiBookOpenLine className="w-4 h-4 text-slate-900" />
-                  <span>Belajar Bahasa Inggris & Tata Bahasa</span>
-                  <RiArrowRightLine className="w-4 h-4 text-slate-900" />
+                  <RiFileList3Line className="w-4 h-4" />
+                  <span>Bank Soal (509)</span>
+                </button>
+
+                <button 
+                  type="button"
+                  onClick={() => onEnterCPNS && onEnterCPNS()}
+                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-emerald-300 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black transition-all cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
+                >
+                  <RiSparklingFill className="w-4 h-4 inline mr-1" />
+                  <span>SKD CPNS (110)</span>
                 </button>
               </>
             ) : currentView === 'cpns' ? (
-              // Navigation for CPNS Simulation Portal (Tanpa tombol Beranda terpisah)
+              // Navigation for CPNS Simulation Portal
               <>
                 <button 
                   type="button"
-                  onClick={() => onEnterLearn && onEnterLearn('en')}
-                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-yellow-300 hover:bg-yellow-400 text-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
+                  onClick={() => handleLearnNav('learning')}
+                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-white hover:bg-yellow-100 text-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
                 >
                   <RiBookOpenLine className="w-4 h-4 text-slate-900" />
-                  <span>Belajar Bahasa Inggris & Tata Bahasa</span>
+                  <span>Materi Inggris</span>
+                </button>
+
+                <button 
+                  type="button"
+                  onClick={() => handleLearnNav('exams')}
+                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-white hover:bg-pink-100 text-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
+                >
+                  <RiFileList3Line className="w-4 h-4 text-slate-900" />
+                  <span>Bank Soal (509)</span>
                 </button>
 
                 <div className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-emerald-300 text-slate-950 text-xs sm:text-sm font-black shadow-[3px_3px_0px_0px_#26324b] flex items-center gap-1.5">
                   <RiSparklingFill className="w-4 h-4 text-slate-950" />
-                  <span>Latihan SKD CPNS (110)</span>
+                  <span>SKD CPNS (110)</span>
                 </div>
               </>
             ) : (
-              // Navigation for Learn View (Ruang Pembelajaran & Latihan, Tanpa tombol Beranda terpisah)
+              // Navigation for Learn View (Materi Terpisah vs Bank Soal Terpisah)
               <>
                 <button 
                   type="button"
-                  onClick={() => handleLearnNav('matrix-builder', 'learning')}
+                  onClick={() => handleLearnNav('learning')}
                   className={`px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b] ${
                     activeCategoryTab === 'learning'
                       ? 'bg-yellow-300 text-slate-900'
@@ -183,29 +198,29 @@ export function Header({
                   }`}
                 >
                   <RiBookOpenLine className="w-4 h-4 text-slate-900" />
-                  <span>1. Pembelajaran & Tata Bahasa</span>
+                  <span>Materi Inggris</span>
                 </button>
 
                 <button 
                   type="button"
-                  onClick={() => handleLearnNav('latihan-soal', 'exams')}
+                  onClick={() => handleLearnNav('exams')}
                   className={`px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b] ${
                     activeCategoryTab === 'exams'
-                      ? 'bg-pink-400 text-slate-900'
+                      ? 'bg-pink-400 text-white'
                       : 'bg-white text-slate-800 hover:bg-pink-100'
                   }`}
                 >
-                  <RiFileList3Line className="w-4 h-4 text-slate-900" />
-                  <span>2. Latihan Soal Inggris</span>
+                  <RiFileList3Line className="w-4 h-4" />
+                  <span>Bank Soal (509)</span>
                 </button>
 
                 <button 
                   type="button"
                   onClick={() => onEnterCPNS && onEnterCPNS()}
-                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b] bg-emerald-300 hover:bg-emerald-400 text-slate-900"
+                  className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b] bg-white hover:bg-emerald-100 text-slate-900"
                 >
-                  <RiSparklingFill className="w-4 h-4 text-slate-900" />
-                  <span>3. Latihan SKD CPNS (110)</span>
+                  <RiSparklingFill className="w-4 h-4 text-emerald-700" />
+                  <span>SKD CPNS (110)</span>
                 </button>
 
                 {/* Language Modal Trigger */}
@@ -268,78 +283,38 @@ export function Header({
       {mobileMenuOpen && (
         <div className="md:hidden bg-white border-b-4 border-slate-900 px-4 py-5 space-y-3 shadow-[0px_8px_0px_0px_#26324b]">
           <div className="grid grid-cols-1 gap-2.5">
-            {currentView === 'landing' ? (
-              <>
-                <button 
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); onEnterCPNS && onEnterCPNS(); }}
-                  className="p-3.5 rounded-xl bg-emerald-300 border-[3px] border-slate-900 text-slate-900 font-black text-center shadow-[3px_3px_0px_0px_#26324b] flex items-center justify-center gap-2"
-                >
-                  <RiSparklingFill className="w-4 h-4" />
-                  <span>Latihan SKD CPNS (110 Soal)</span>
-                </button>
+            <button 
+              type="button"
+              onClick={() => handleLearnNav('learning')}
+              className={`p-3.5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black text-left flex items-center gap-2 shadow-[2px_2px_0px_0px_#26324b] ${
+                currentView === 'learn' && activeCategoryTab === 'learning' ? 'bg-yellow-300' : 'bg-white'
+              }`}
+            >
+              <RiBookOpenLine className="w-4 h-4" />
+              <span>Materi Bahasa Inggris (4 Bab)</span>
+            </button>
 
-                <button 
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); onEnterLearn && onEnterLearn('en'); }}
-                  className="p-3.5 rounded-xl bg-yellow-400 border-[3px] border-slate-900 text-slate-900 font-black text-center shadow-[3px_3px_0px_0px_#26324b]"
-                >
-                  Belajar Bahasa Inggris & Tata Bahasa
-                </button>
-              </>
-            ) : currentView === 'cpns' ? (
-              <>
-                <button 
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); onEnterLearn && onEnterLearn('en'); }}
-                  className="p-3.5 rounded-2xl bg-yellow-300 border-2 border-slate-900 text-slate-900 font-black text-left flex items-center justify-between shadow-[2px_2px_0px_0px_#26324b]"
-                >
-                  <div className="flex items-center gap-2">
-                    <RiBookOpenLine className="w-4 h-4" />
-                    <span>Belajar Bahasa Inggris & Tata Bahasa</span>
-                  </div>
-                </button>
+            <button 
+              type="button"
+              onClick={() => handleLearnNav('exams')}
+              className={`p-3.5 rounded-2xl border-2 border-slate-900 font-black text-left flex items-center gap-2 shadow-[2px_2px_0px_0px_#26324b] ${
+                currentView === 'learn' && activeCategoryTab === 'exams' ? 'bg-pink-400 text-white' : 'bg-white text-slate-900'
+              }`}
+            >
+              <RiFileList3Line className="w-4 h-4" />
+              <span>Bank Soal Inggris (509 Soal)</span>
+            </button>
 
-                <div className="p-3 rounded-xl bg-emerald-100 border-2 border-slate-900 text-emerald-950 font-black text-xs">
-                  Sedang Membuka: Latihan Mandiri SKD CPNS (110 Soal)
-                </div>
-              </>
-            ) : (
-              <>
-                <button 
-                  type="button"
-                  onClick={() => handleLearnNav('matrix-builder', 'learning')}
-                  className="p-3.5 rounded-2xl bg-yellow-200 border-2 border-slate-900 text-slate-900 font-black text-left flex items-center justify-between shadow-[2px_2px_0px_0px_#26324b]"
-                >
-                  <div className="flex items-center gap-2">
-                    <RiBookOpenLine className="w-4 h-4" />
-                    <span>1. Pembelajaran & Tata Bahasa</span>
-                  </div>
-                </button>
-
-                <button 
-                  type="button"
-                  onClick={() => handleLearnNav('latihan-soal', 'exams')}
-                  className="p-3.5 rounded-2xl bg-pink-300 border-2 border-slate-900 text-slate-900 font-black text-left flex items-center justify-between shadow-[2px_2px_0px_0px_#26324b]"
-                >
-                  <div className="flex items-center gap-2">
-                    <RiFileList3Line className="w-4 h-4" />
-                    <span>2. Latihan Soal Inggris</span>
-                  </div>
-                </button>
-
-                <button 
-                  type="button"
-                  onClick={() => { setMobileMenuOpen(false); onEnterCPNS && onEnterCPNS(); }}
-                  className="p-3.5 rounded-2xl bg-emerald-300 border-2 border-slate-900 text-slate-900 font-black text-left flex items-center justify-between shadow-[2px_2px_0px_0px_#26324b]"
-                >
-                  <div className="flex items-center gap-2">
-                    <RiSparklingFill className="w-4 h-4" />
-                    <span>3. Latihan SKD CPNS (110)</span>
-                  </div>
-                </button>
-              </>
-            )}
+            <button 
+              type="button"
+              onClick={() => { setMobileMenuOpen(false); onEnterCPNS && onEnterCPNS(); }}
+              className={`p-3.5 rounded-2xl border-2 border-slate-900 text-slate-900 font-black text-left flex items-center gap-2 shadow-[2px_2px_0px_0px_#26324b] ${
+                currentView === 'cpns' ? 'bg-emerald-300' : 'bg-white'
+              }`}
+            >
+              <RiSparklingFill className="w-4 h-4" />
+              <span>Portal SKD CPNS 2026 (110 Soal)</span>
+            </button>
           </div>
 
           <div className="pt-2 border-t-2 border-slate-200 flex items-center justify-between">

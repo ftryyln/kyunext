@@ -26,16 +26,39 @@ import {
 } from '@/data/study-materials';
 import { playClickSound } from '@/lib/sound';
 
-export function StudyEncyclopediaHub() {
+interface StudyEncyclopediaHubProps {
+  scope?: 'all' | 'english' | 'cpns';
+}
+
+const ENGLISH_CATS = new Set(['english_reading', 'english_vocab']);
+const CPNS_CATS = new Set(['twk', 'tiu', 'tkp']);
+
+export function StudyEncyclopediaHub({ scope = 'all' }: StudyEncyclopediaHubProps) {
+  const scopedArticles = useMemo(() => {
+    if (scope === 'english') return STUDY_ARTICLES.filter((a) => ENGLISH_CATS.has(a.category));
+    if (scope === 'cpns') return STUDY_ARTICLES.filter((a) => CPNS_CATS.has(a.category));
+    return STUDY_ARTICLES;
+  }, [scope]);
+
+  const scopedCategories = useMemo(() => {
+    if (scope === 'english') {
+      return STUDY_MATERIAL_CATEGORIES.filter((c) => c.id === 'all' || ENGLISH_CATS.has(c.id));
+    }
+    if (scope === 'cpns') {
+      return STUDY_MATERIAL_CATEGORIES.filter((c) => c.id === 'all' || CPNS_CATS.has(c.id));
+    }
+    return STUDY_MATERIAL_CATEGORIES;
+  }, [scope]);
+
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeArticleId, setActiveArticleId] = useState<string>(STUDY_ARTICLES[0].id);
+  const [activeArticleId, setActiveArticleId] = useState<string>(scopedArticles[0]?.id || STUDY_ARTICLES[0].id);
   const [fontSize, setFontSize] = useState<'normal' | 'large'>('normal');
   const [copiedKey, setCopiedKey] = useState<boolean>(false);
 
   // Filtered articles
   const filteredArticles = useMemo(() => {
-    return STUDY_ARTICLES.filter(art => {
+    return scopedArticles.filter(art => {
       const matchCat = selectedCategory === 'all' || art.category === selectedCategory;
       const query = searchQuery.toLowerCase().trim();
       const matchQuery = query === '' ||
@@ -46,16 +69,41 @@ export function StudyEncyclopediaHub() {
 
       return matchCat && matchQuery;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [scopedArticles, selectedCategory, searchQuery]);
 
   // Current active article
   const currentArticle = useMemo(() => {
-    return STUDY_ARTICLES.find(a => a.id === activeArticleId) || STUDY_ARTICLES[0];
-  }, [activeArticleId]);
+    return scopedArticles.find(a => a.id === activeArticleId) || scopedArticles[0];
+  }, [scopedArticles, activeArticleId]);
 
-  const currentIndex = STUDY_ARTICLES.findIndex(a => a.id === currentArticle.id);
-  const prevArticle = currentIndex > 0 ? STUDY_ARTICLES[currentIndex - 1] : null;
-  const nextArticle = currentIndex < STUDY_ARTICLES.length - 1 ? STUDY_ARTICLES[currentIndex + 1] : null;
+  const currentIndex = scopedArticles.findIndex(a => a.id === currentArticle.id);
+  const prevArticle = currentIndex > 0 ? scopedArticles[currentIndex - 1] : null;
+  const nextArticle = currentIndex < scopedArticles.length - 1 ? scopedArticles[currentIndex + 1] : null;
+
+  const headerCopy =
+    scope === 'english'
+      ? {
+          badge: 'Panduan Reading & Kosakata',
+          title: 'Strategi Reading & Kosakata Akademik (AWL)',
+          description:
+            'Strategi skimming-scanning TOEFL/IELTS, pola soal Inference & Main Idea, serta 50 kosakata akademik (AWL) dan jebakan struktur tersering.',
+          placeholder: 'Cari strategi reading, inference, atau kosakata AWL...'
+        }
+      : scope === 'cpns'
+      ? {
+          badge: 'Buku Saku SKD CPNS',
+          title: 'Materi Wawasan Kebangsaan, TIU & TKP',
+          description:
+            'Pahami konsep dasar TWK (Pancasila, UUD 1945 & Amandemen), trik penalaran & hitung cepat TIU, serta formula jawaban nilai 5 TKP.',
+          placeholder: 'Cari pasal, amandemen, TWK, TIU, atau TKP...'
+        }
+      : {
+          badge: 'Pusat Wawasan & Materi Inti',
+          title: 'Buku Saku Wawasan & Konsep Belajar',
+          description:
+            'Pahami materi konsep dasar TWK, trik penalaran & aljabar cepat TIU, formula TKP, serta strategi membaca cepat dan kosakata akademik TOEFL/IELTS.',
+          placeholder: 'Cari pasal, amandemen, rumus, AWL...'
+        };
 
   const handleSelectArticle = (id: string) => {
     playClickSound();
@@ -82,20 +130,20 @@ export function StudyEncyclopediaHub() {
         <div className="space-y-2">
           <div className="flex items-center gap-2.5">
             <span className="text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full bg-slate-900 text-white border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b]">
-              Pusat Wawasan &amp; Materi Inti
+              {headerCopy.badge}
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">
-              Buku Saku Wawasan &amp; Konsep Belajar
+              {headerCopy.title}
             </h2>
           </div>
           <p className="text-sm font-bold text-slate-700 leading-relaxed max-w-3xl">
-            Bukan hanya latihan soal! Pahami materi konsep dasar TWK (Pancasila, UUD 1945, Amandemen, Bela Negara), trik penalaran &amp; aljabar cepat TIU, formula jawaban nilai 5 TKP, serta strategi membaca cepat dan 50 kosakata akademik TOEFL/IELTS.
+            {headerCopy.description}
           </p>
         </div>
 
         <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-white border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] shrink-0 text-xs font-black text-slate-900">
           <RiBookOpenFill className="w-4 h-4 text-amber-700" />
-          <span>{STUDY_ARTICLES.length} Modul Materi Lengkap</span>
+          <span>{scopedArticles.length} Modul Materi</span>
         </div>
       </div>
 
@@ -105,11 +153,11 @@ export function StudyEncyclopediaHub() {
           
           {/* Category Pills */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {STUDY_MATERIAL_CATEGORIES.map(cat => {
+            {scopedCategories.map(cat => {
               const isActive = selectedCategory === cat.id;
               const count = cat.id === 'all'
-                ? STUDY_ARTICLES.length
-                : STUDY_ARTICLES.filter(a => a.category === cat.id).length;
+                ? scopedArticles.length
+                : scopedArticles.filter(a => a.category === cat.id).length;
 
               return (
                 <button
@@ -140,7 +188,7 @@ export function StudyEncyclopediaHub() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari pasal, amandemen, rumus, AWL..."
+              placeholder={headerCopy.placeholder}
               className="w-full pl-9 pr-3 py-1.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none focus:bg-white shadow-[1px_1px_0px_0px_#26324b]"
             />
           </div>

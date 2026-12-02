@@ -42,6 +42,14 @@ interface CategoryTab {
 
 const CATEGORY_TABS: CategoryTab[] = [
   {
+    id: 'toefl_structure',
+    name: 'TOEFL Structure',
+    badge: 'BARU • 37 Topik',
+    count: toeflStructureQuestions.length,
+    description: '209 soal Structure & Written Expression lengkap 37 topik tata bahasa akademik + inversi.',
+    color: 'bg-purple-300'
+  },
+  {
     id: 'foundation',
     name: '16 Tenses Dasar',
     badge: 'Fondasi Utama',
@@ -56,14 +64,6 @@ const CATEGORY_TABS: CategoryTab[] = [
     count: toeflListeningQuestions.length,
     description: 'Short dialogues, conversations, dan academic talks dengan pemutar suara.',
     color: 'bg-sky-200'
-  },
-  {
-    id: 'toefl_structure',
-    name: 'TOEFL Structure',
-    badge: '37 Topik Lengkap',
-    count: toeflStructureQuestions.length,
-    description: '209 soal Structure & Written Expression lengkap 37 topik tata bahasa akademik + inversi.',
-    color: 'bg-purple-300'
   },
   {
     id: 'toefl_reading',
@@ -106,17 +106,21 @@ const getDefaultTimerSeconds = (questionCount: number) =>
 
 interface UnifiedPracticeHubProps {
   onOpenCPNSSimulation?: () => void;
+  requestedCategory?: { category: QuizCategory; nonce: number } | null;
 }
 
-export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubProps = {}) {
-  const [activeCategory, setActiveCategory] = useState<QuizCategory>('foundation');
+export function UnifiedPracticeHub({
+  onOpenCPNSSimulation,
+  requestedCategory
+}: UnifiedPracticeHubProps = {}) {
+  const [activeCategory, setActiveCategory] = useState<QuizCategory>('toefl_structure');
   const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
   const [mode, setMode] = useState<'study' | 'exam'>('study');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [timerSeconds, setTimerSeconds] = useState(getDefaultTimerSeconds(foundationQuizQuestions.length));
+  const [timerSeconds, setTimerSeconds] = useState(getDefaultTimerSeconds(toeflStructureQuestions.length));
   const [showNumberDrawer, setShowNumberDrawer] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -166,6 +170,17 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
   const isAnswered = selectedAnswers[currentIdx] !== undefined;
   const userAnswer = selectedAnswers[currentIdx];
   const isCorrect = userAnswer === q.answerIndex;
+
+  // Auto-switch category when triggered from quick-jump link
+  useEffect(() => {
+    if (!requestedCategory) return;
+    setActiveCategory(requestedCategory.category);
+    setSelectedTopic('all');
+    setCurrentIdx(0);
+    setSelectedAnswers({});
+    setIsSubmitted(false);
+    setTimerSeconds(getDefaultTimerSeconds(getQuestions(requestedCategory.category).length));
+  }, [requestedCategory]);
 
   // Reset audio & transcript when switching questions
   useEffect(() => {
@@ -327,16 +342,10 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
   return (
     <section id="latihan-soal" className="scroll-mt-24 space-y-6">
       
-      {/* Header Modul */}
-      <div className="space-y-1">
-        <div className="inline-block bg-pink-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] px-3 py-0.5 rounded-xl text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
-          Kategori 2: Latihan Ujian Mandiri & TOEFL ITP ({TOTAL_ENGLISH_QUESTIONS} Soal)
-        </div>
-        <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
-          Bank Soal & Simulasi Ujian Bahasa
-        </h2>
-        <p className="text-slate-600 text-xs sm:text-sm font-bold mt-1">
-          Pilih salah satu kategori ujian di bawah untuk mulai berlatih. Setiap soal disertai alasan tata bahasa dan trik menjawab.
+      {/* Sub-header ringkas (header Pilar 2 utama sudah tampil di atas) */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-slate-700 text-xs sm:text-sm font-bold">
+          Pilih kategori ujian di bawah untuk mulai berlatih ({TOTAL_ENGLISH_QUESTIONS} soal lengkap dengan pembahasan dan tips cepat):
         </p>
       </div>
 

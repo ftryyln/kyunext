@@ -39,7 +39,7 @@ export function QuickFlashcards() {
       {/* Header Modul */}
       <div className="space-y-1">
         <div className="inline-block bg-pink-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] px-3 py-0.5 rounded-xl text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
-          Bagian 5: Kartu Pengingat
+          Kartu Pengingat Interaktif
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
           Kartu Latihan Memori (Flashcards)

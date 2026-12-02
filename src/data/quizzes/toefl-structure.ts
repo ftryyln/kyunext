@@ -102,8 +102,12 @@ const toeflStructureCore: QuizQuestion[] = [
   }
 ];
 
+// Urutkan Topik 1–37 di paling depan (Soal 1–201), diikuti 8 soal ekstra TOEFL (202–209)
 export const toeflStructureQuestions: QuizQuestion[] = [
-  ...toeflStructureCore,
   ...toeflStructurePart1,
   ...toeflStructurePart2,
-];
+  ...toeflStructureCore,
+].map((item, idx) => ({
+  ...item,
+  number: idx + 1,
+}));

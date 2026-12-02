@@ -19,12 +19,32 @@ import {
 } from '@/data/learning-resources';
 import { playClickSound } from '@/lib/sound';
 
-export function ExternalResourcesHub() {
+interface ExternalResourcesHubProps {
+  scope?: 'all' | 'english';
+}
+
+const ENGLISH_RESOURCE_CATS = new Set(['english_grammar', 'toefl_ielts']);
+
+export function ExternalResourcesHub({ scope = 'all' }: ExternalResourcesHubProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
+  const scopedResources = useMemo(() => {
+    if (scope === 'english') {
+      return LEARNING_RESOURCES.filter((r) => ENGLISH_RESOURCE_CATS.has(r.category));
+    }
+    return LEARNING_RESOURCES;
+  }, [scope]);
+
+  const scopedCategories = useMemo(() => {
+    if (scope === 'english') {
+      return RESOURCE_CATEGORIES.filter((c) => c.id === 'all' || ENGLISH_RESOURCE_CATS.has(c.id));
+    }
+    return RESOURCE_CATEGORIES;
+  }, [scope]);
+
   const filteredResources = useMemo(() => {
-    return LEARNING_RESOURCES.filter(res => {
+    return scopedResources.filter(res => {
       const matchCat = selectedCategory === 'all' || res.category === selectedCategory;
       const query = searchQuery.toLowerCase().trim();
       const matchQuery = query === '' ||
@@ -35,7 +55,7 @@ export function ExternalResourcesHub() {
 
       return matchCat && matchQuery;
     });
-  }, [selectedCategory, searchQuery]);
+  }, [scopedResources, selectedCategory, searchQuery]);
 
   return (
     <section id="external-resources" className="scroll-mt-24 space-y-6">
@@ -52,7 +72,9 @@ export function ExternalResourcesHub() {
             </h2>
           </div>
           <p className="text-sm font-bold text-slate-700 leading-relaxed max-w-3xl">
-            Kumpulan situs dan portal eksternal terpercaya yang 100% gratis untuk latihan mandiri: dari rujukan resmi BKN CAT, materi grammar internasional (BBC, British Council, Cambridge), hingga kursus audio bahasa Jepang, Korea, dan Jerman.
+            {scope === 'english'
+              ? 'Kumpulan situs dan portal Bahasa Inggris eksternal terpercaya yang 100% gratis untuk latihan mandiri: BBC Learning English, British Council, Cambridge Grammar, hingga simulasi TOEFL & IELTS resmi.'
+              : 'Kumpulan situs dan portal eksternal terpercaya yang 100% gratis untuk latihan mandiri: dari rujukan resmi BKN CAT, materi grammar internasional (BBC, British Council, Cambridge), hingga kursus audio bahasa Jepang, Korea, dan Jerman.'}
           </p>
         </div>
 
@@ -68,11 +90,11 @@ export function ExternalResourcesHub() {
           
           {/* Category Tabs */}
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            {RESOURCE_CATEGORIES.map(cat => {
+            {scopedCategories.map(cat => {
               const isActive = selectedCategory === cat.id;
               const count = cat.id === 'all' 
-                ? LEARNING_RESOURCES.length 
-                : LEARNING_RESOURCES.filter(r => r.category === cat.id).length;
+                ? scopedResources.length 
+                : scopedResources.filter(r => r.category === cat.id).length;
 
               return (
                 <button
@@ -103,7 +125,7 @@ export function ExternalResourcesHub() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari web rujukan, topik, atau BKN..."
+              placeholder={scope === 'english' ? 'Cari BBC, Cambridge, TOEFL, IELTS...' : 'Cari web rujukan, topik, atau BKN...'}
               className="w-full pl-9 pr-3 py-1.5 rounded-xl border-2 border-slate-900 bg-slate-50 text-xs font-bold text-slate-900 focus:outline-none focus:bg-white shadow-[1px_1px_0px_0px_#26324b]"
             />
           </div>

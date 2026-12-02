@@ -59,7 +59,7 @@ export function VerbalVsNominalHub() {
       {/* Header Modul */}
       <div className="space-y-1">
         <div className="inline-block bg-purple-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] px-3 py-0.5 rounded-xl text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
-          Bagian 4: Aturan Dasar
+          Aturan Dasar Kalimat
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
           Kalimat Verbal vs. Kalimat Nominal (Aturan ANA)
