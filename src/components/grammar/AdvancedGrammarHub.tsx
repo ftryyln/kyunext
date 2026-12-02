@@ -53,8 +53,8 @@ const TABS: GrammarNavTab[] = [
   },
   {
     id: 'modals',
-    title: 'Modal Perfect',
-    badge: 'Should have, Must have',
+    title: 'Modal & Causative',
+    badge: 'Will/Would, Can/Could, Have',
     icon: RiFlashlightLine,
     color: 'bg-emerald-300'
   },
@@ -431,6 +431,30 @@ export function AdvancedGrammarHub() {
                 <p className="text-[11px] text-slate-500 italic">Faktanya: Belum tentu lupa, hanya kemungkinan.</p>
               </div>
             </div>
+
+            {/* Tambahan Khusus Topik 10, 11 & 12: Will/Would, Can/Could & Causative Have */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+              <div className="p-5 rounded-2xl bg-yellow-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-2.5">
+                <span className="text-[11px] font-black px-2.5 py-0.5 rounded-lg bg-yellow-300 border border-slate-900 inline-block">
+                  Will vs. Would &amp; Can vs. Could (Topik 10 &amp; 11)
+                </span>
+                <ul className="space-y-1.5 text-xs text-slate-800 font-medium leading-relaxed">
+                  <li>• <strong>Will / Can + V1</strong> (tanpa <em>to</em>): rencana masa depan / kemampuan sekarang.</li>
+                  <li>• <strong>Would + V1</strong>: kebiasaan masa lalu (<em>As children, we would play...</em>), narasi lampau (<em>knew it would rain</em>), &amp; keluhan setelah <em>wish</em>.</li>
+                  <li>• <strong>Could + V1</strong>: kemampuan umum masa lalu (<em>When he was young, he could run...</em>) &amp; harapan setelah <em>wish</em>.</li>
+                </ul>
+              </div>
+
+              <div className="p-5 rounded-2xl bg-indigo-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-2.5">
+                <span className="text-[11px] font-black px-2.5 py-0.5 rounded-lg bg-indigo-200 border border-slate-900 inline-block">
+                  Causative Have / Had — Menyuruh Orang Lain (Topik 12)
+                </span>
+                <div className="bg-white p-3 rounded-xl border-2 border-slate-900 text-xs space-y-1.5 font-bold text-slate-800">
+                  <p>• <strong>Aktif (Orang)</strong>: <code>have/had + Orang + V1</code><br /><em>&ldquo;The supervisor had the technician <strong>inspect</strong> the server.&rdquo;</em></p>
+                  <p>• <strong>Pasif (Benda)</strong>: <code>have/had + Benda + V3</code><br /><em>&ldquo;They had the whole house <strong>repainted</strong>.&rdquo;</em></p>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
@@ -597,6 +621,26 @@ export function AdvancedGrammarHub() {
               <div className="p-3 rounded-xl bg-slate-50 border-2 border-slate-900 text-center space-y-1 col-span-2 sm:col-span-1">
                 <span className="font-mono font-black text-indigo-700 block text-sm">That</span>
                 <span className="text-[11px] text-slate-600 block">Orang / Benda</span>
+              </div>
+            </div>
+
+            {/* Kolokasi Preposition Wajib Hafal (Topik 15 & 17) */}
+            <div className="p-5 rounded-2xl bg-sky-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-black px-2.5 py-0.5 rounded-lg bg-sky-200 border border-slate-900 inline-block">
+                  Kolokasi Preposisi Wajib Hafal (Topik 15 &amp; 17)
+                </span>
+                <span className="text-[11px] font-black text-slate-700">
+                  Waktu: IN (tahun/bulan) ➔ ON (hari/tanggal) ➔ AT (jam tepat)
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs font-bold text-slate-900">
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">good / bad <strong>AT</strong> (bukan <s>on</s>)</div>
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">different <strong>FROM</strong> (bukan <s>of</s>)</div>
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">depend / rely <strong>ON</strong></div>
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">interested <strong>IN</strong> (bukan <s>on</s>)</div>
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">listen <strong>TO</strong> (bukan <s>on</s>)</div>
+                <div className="bg-white px-3 py-2 rounded-xl border-2 border-slate-900">look forward <strong>TO + V-ing</strong></div>
               </div>
             </div>
           </div>

@@ -40,12 +40,47 @@ export function ExtendedGrammarTabs({ activeTab }: ExtendedGrammarTabsProps) {
             Lebih dari 40% soal Structure TOEFL bisa diselesaikan dalam hitungan detik bila kita hafal <strong>4 aturan kerangka kalimat</strong> berikut tanpa perlu menerjemahkan kata per kata.
           </p>
 
-          {/* 4 Kartu Aturan Mudah Diingat */}
+          {/* 6 Kartu Aturan Mudah Diingat (Topik 1-7, 30, 36) */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Kartu 0A: Subject & Verb TOEFL */}
+            <div className="p-5 rounded-2xl bg-yellow-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="font-black text-sm text-slate-900">1. Subject &amp; Verb Inti</h4>
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-yellow-200 border border-slate-900">Topik 1 &amp; 2</span>
+              </div>
+              <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                Setiap klausa wajib punya <strong>1 Subject + 1 Verb terkonjugasi</strong>. Subjek bisa berupa <strong>Gerund (V-ing)</strong> atau <strong>Cleft &ldquo;It was ... who&rdquo;</strong>. Setelah <code>didn&apos;t</code> &amp; <code>modal</code>, verb selalu kembali ke <strong>V1 murni</strong>.
+              </p>
+              <div className="space-y-1 text-xs bg-white p-3 rounded-xl border-2 border-slate-900 font-bold">
+                <p className="text-emerald-800">✅ <strong>Asking questions</strong> is essential. / <strong>It</strong> was Tom who broke it.</p>
+                <p className="text-emerald-800">✅ He didn&apos;t <strong>come</strong>. / Students must <strong>submit</strong>.</p>
+                <p className="text-rose-700">❌ He didn&apos;t <s>came</s>. / Students must <s>to submit</s>.</p>
+              </div>
+            </div>
+
+            {/* Kartu 0B: Adjective vs Adverb */}
+            <div className="p-5 rounded-2xl bg-purple-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <h4 className="font-black text-sm text-slate-900">2. Adjective vs. Adverb</h4>
+                <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-purple-200 border border-slate-900">Topik 5 &amp; 6</span>
+              </div>
+              <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                <strong>Adjective</strong> menerangkan <em>Noun</em> dan selalu berada <strong>di depan benda</strong> (kebalikan bahasa Indonesia). <strong>Adverb (-ly)</strong> menerangkan <em>Verb aksi</em>, <em>Adjective</em>, atau <em>Adverb</em> lain.
+              </p>
+              <div className="space-y-1 text-xs bg-white p-3 rounded-xl border-2 border-slate-900 font-bold">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-emerald-800">✅ a <strong>big red car</strong> / an <strong>interesting</strong> lecture</span>
+                  <AudioSpeakerButton text="She bought a big red car." size="sm" />
+                </div>
+                <p className="text-emerald-800">✅ runs <strong>quickly</strong> / calibrated <strong>extremely carefully</strong></p>
+                <p className="text-rose-700">❌ a <s>car big red</s> / speak <s>confident</s></p>
+              </div>
+            </div>
+
             {/* Kartu 1: Object vs Complement */}
             <div className="p-5 rounded-2xl bg-sky-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-black text-sm text-slate-900">1. Object vs. Complement</h4>
+                <h4 className="font-black text-sm text-slate-900">3. Object vs. Complement</h4>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-sky-200 border border-slate-900">Topik 3 &amp; 4</span>
               </div>
               <p className="text-xs text-slate-700 font-medium leading-relaxed">
@@ -71,7 +106,7 @@ export function ExtendedGrammarTabs({ activeTab }: ExtendedGrammarTabsProps) {
             {/* Kartu 2: Transitif vs Intransitif */}
             <div className="p-5 rounded-2xl bg-amber-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-black text-sm text-slate-900">2. Transitif vs. Intransitif</h4>
+                <h4 className="font-black text-sm text-slate-900">4. Transitif vs. Intransitif</h4>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-amber-200 border border-slate-900">Topik 30</span>
               </div>
               <p className="text-xs text-slate-700 font-medium leading-relaxed">
@@ -96,7 +131,7 @@ export function ExtendedGrammarTabs({ activeTab }: ExtendedGrammarTabsProps) {
             {/* Kartu 3: Subject-Verb Agreement */}
             <div className="p-5 rounded-2xl bg-emerald-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-black text-sm text-slate-900">3. Jebakan Subject-Verb Agreement</h4>
+                <h4 className="font-black text-sm text-slate-900">5. Jebakan Subject-Verb Agreement</h4>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-200 border border-slate-900">Topik 7</span>
               </div>
               <ul className="space-y-1.5 text-xs text-slate-800 font-medium">
@@ -109,7 +144,7 @@ export function ExtendedGrammarTabs({ activeTab }: ExtendedGrammarTabsProps) {
             {/* Kartu 4: Anti-Redundancy */}
             <div className="p-5 rounded-2xl bg-rose-50 border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h4 className="font-black text-sm text-slate-900">4. Anti-Redundancy (Pemborosan)</h4>
+                <h4 className="font-black text-sm text-slate-900">6. Anti-Redundancy (Pemborosan)</h4>
                 <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-rose-200 border border-slate-900">Topik 36</span>
               </div>
               <p className="text-xs text-slate-700 font-medium leading-relaxed">
