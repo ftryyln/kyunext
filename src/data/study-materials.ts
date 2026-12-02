@@ -357,7 +357,7 @@ export const STUDY_ARTICLES: StudyArticle[] = [
         url: 'https://jdih.menpan.go.id'
       },
       {
-        title: 'Keputusan Menteri PAN-RB RI Nomor 674 Tahun 2026',
+        title: 'Keputusan Menteri PAN-RB RI Nomor 321 Tahun 2024',
         authorOrPublisher: 'Kementerian Pendayagunaan Aparatur Negara dan Reformasi Birokrasi',
         type: 'Regulasi Negara',
         relevantTopic: 'Penetapan Nilai Ambang Batas SKD CPNS & Pembobotan Skor TKP 1 s.d. 5'

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { OfflineCacheManager } from "@/components/common/OfflineCacheManager";
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -8,8 +9,8 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "KyuNext // Platform Belajar Bahasa & Latihan Tes Resmi (BUMN, CPNS, TOEFL, IELTS)",
-  description: "Platform belajar bahasa terpadu & bank latihan 500+ soal ujian resmi: Seleksi CPNS, Rekrutmen BUMN, TOEFL ITP (37 Topik Structure), IELTS Academic, dan 16 Tenses Matrix.",
+  title: "KyuNext // Platform Belajar Bahasa & Persiapan Tes Mandiri (TOEFL, IELTS, CPNS, BUMN)",
+  description: "Platform belajar bahasa independen & bank latihan 539+ soal persiapan ujian: TOEFL ITP (37 Topik Structure), IELTS Academic, Rekrutmen BUMN (Inggris & AKHLAK), SKD CPNS, dan 16 Tenses Matrix.",
   icons: {
     icon: "/kyunext-logo.svg",
     shortcut: "/kyunext-logo.svg",
@@ -41,6 +42,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-slate-50 text-slate-800">
         {children}
+        <OfflineCacheManager />
       </body>
     </html>
   );

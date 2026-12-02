@@ -1,4 +1,5 @@
 import { QuizQuestion } from '@/types/quiz';
+import { balanceQuizOptions } from '@/lib/balance-options';
 import { toeflStructurePart1 } from './toefl-structure-part1';
 import { toeflStructurePart2 } from './toefl-structure-part2';
 
@@ -103,11 +104,12 @@ const toeflStructureCore: QuizQuestion[] = [
 ];
 
 // Urutkan Topik 1–37 di paling depan (Soal 1–201), diikuti 8 soal ekstra TOEFL (202–209)
-export const toeflStructureQuestions: QuizQuestion[] = [
+// Opsi soal Sentence Completion diratakan proporsinya A/B/C/D (Written Expression [A]-[D] tetap utuh)
+export const toeflStructureQuestions: QuizQuestion[] = balanceQuizOptions([
   ...toeflStructurePart1,
   ...toeflStructurePart2,
   ...toeflStructureCore,
-].map((item, idx) => ({
+]).map((item, idx) => ({
   ...item,
   number: idx + 1,
 }));

@@ -147,7 +147,7 @@ export function Header({
                   className="btn-pop px-4 py-2 rounded-2xl bg-pink-400 hover:bg-pink-500 border-[3px] border-slate-900 text-white text-xs sm:text-sm font-black flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
                 >
                   <RiFileList3Line className="w-4 h-4" />
-                  <span>Bank Soal (509)</span>
+                  <span>Bank Soal (539)</span>
                 </button>
 
                 <button 
@@ -177,7 +177,7 @@ export function Header({
                   className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-white hover:bg-pink-100 text-slate-900 text-xs sm:text-sm font-black transition-all flex items-center gap-1.5 cursor-pointer shadow-[3px_3px_0px_0px_#26324b]"
                 >
                   <RiFileList3Line className="w-4 h-4 text-slate-900" />
-                  <span>Bank Soal (509)</span>
+                  <span>Bank Soal (539)</span>
                 </button>
 
                 <div className="px-3.5 py-2 rounded-2xl border-[3px] border-slate-900 bg-emerald-300 text-slate-950 text-xs sm:text-sm font-black shadow-[3px_3px_0px_0px_#26324b] flex items-center gap-1.5">
@@ -211,7 +211,7 @@ export function Header({
                   }`}
                 >
                   <RiFileList3Line className="w-4 h-4" />
-                  <span>Bank Soal (509)</span>
+                  <span>Bank Soal (539)</span>
                 </button>
 
                 <button 
@@ -302,7 +302,7 @@ export function Header({
               }`}
             >
               <RiFileList3Line className="w-4 h-4" />
-              <span>Bank Soal Inggris (509 Soal)</span>
+              <span>Bank Soal Inggris (539 Soal)</span>
             </button>
 
             <button 

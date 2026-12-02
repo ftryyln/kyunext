@@ -36,8 +36,13 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 border-t-2 border-slate-200 text-center text-slate-500 text-xs font-bold">
-          (C) 2026 KyuNext • Ruang belajar mandiri & bareng teman-teman.
+        <div className="pt-6 border-t-2 border-slate-200 space-y-2.5 text-center">
+          <p className="text-[11px] font-medium text-slate-600 max-w-4xl mx-auto leading-relaxed">
+            <strong>Disclaimer Non-Afiliasi &amp; Merek Dagang:</strong> KyuNext adalah platform pembelajaran mandiri independen dan <strong>tidak berafiliasi, disponsori, atau disahkan</strong> oleh ETS (TOEFL®), British Council / IDP / Cambridge (IELTS™), BKN (CPNS), maupun FHCI (BUMN). Seluruh soal latihan ditulis/diadaptasi untuk tujuan edukasi mandiri, estimasi skor bersifat simulasi indikatif, dan seluruh merek dagang serta tautan eksternal adalah milik masing-masing pemegangnya.
+          </p>
+          <p className="text-slate-500 text-xs font-bold">
+            © 2026 KyuNext • Ruang belajar mandiri &amp; persiapan ujian independen.
+          </p>
         </div>
       </div>
     </footer>

@@ -700,16 +700,16 @@ export function AdvancedGrammarHub() {
             {/* Contoh Riil Perubahan */}
             <div className="p-5 rounded-2xl bg-white border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b] space-y-3">
               <span className="text-xs font-black uppercase text-slate-500 block">Contoh Riil Transformasi:</span>
-              <div className="space-y-2 text-xs sm:text-sm">
-                <div className="p-3 bg-slate-50 rounded-xl border-2 border-slate-200">
-                  <span className="font-bold text-slate-600 block text-xs">Direct Speech:</span>
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-stretch md:items-center gap-3 text-xs sm:text-sm">
+                <div className="p-3.5 bg-slate-50 rounded-xl border-2 border-slate-200 h-full flex flex-col justify-center">
+                  <span className="font-bold text-slate-600 block text-xs mb-0.5">Direct Speech:</span>
                   <span className="font-mono font-bold text-slate-900">&ldquo;I <span className="text-rose-600 underline">am preparing</span> the presentation now,&rdquo; John said.</span>
                 </div>
                 <div className="flex items-center justify-center">
-                  <RiArrowRightLine className="w-5 h-5 text-slate-400 rotate-90 sm:rotate-0" />
+                  <RiArrowRightLine className="w-5 h-5 text-slate-500 rotate-90 md:rotate-0" />
                 </div>
-                <div className="p-3 bg-yellow-50 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b]">
-                  <span className="font-bold text-slate-600 block text-xs">Indirect / Reported Speech:</span>
+                <div className="p-3.5 bg-yellow-50 rounded-xl border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] h-full flex flex-col justify-center">
+                  <span className="font-bold text-slate-600 block text-xs mb-0.5">Indirect / Reported Speech:</span>
                   <span className="font-mono font-bold text-slate-900">John said that he <span className="text-emerald-700 underline">was preparing</span> the presentation <span className="text-emerald-700 underline">then</span>.</span>
                 </div>
               </div>

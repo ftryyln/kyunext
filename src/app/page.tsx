@@ -1,25 +1,76 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { LandingPerkenalan } from '@/components/home/LandingPerkenalan';
-import { TenseMatrixBuilder } from '@/components/tenses/TenseMatrixBuilder';
-import { TimelineComparison } from '@/components/tenses/TimelineComparison';
-import { MasterTenseTable } from '@/components/tenses/MasterTenseTable';
-import { VerbalVsNominalHub } from '@/components/rules/VerbalVsNominalHub';
-import { AdvancedGrammarHub } from '@/components/grammar/AdvancedGrammarHub';
-import { MnemonicCards } from '@/components/rules/MnemonicCards';
-import { QuickFlashcards } from '@/components/flashcards/QuickFlashcards';
-import { UnifiedPracticeHub } from '@/components/quiz/UnifiedPracticeHub';
-import { CPNSSimulationHub } from '@/components/cpns/CPNSSimulationHub';
-import { UpcomingLanguageView } from '@/components/language/UpcomingLanguageView';
-import { UserNotesModal } from '@/components/notes/UserNotesModal';
 import { FloatingNotesButton } from '@/components/notes/FloatingNotesButton';
-import { ExternalResourcesHub } from '@/components/resources/ExternalResourcesHub';
-import { StudyEncyclopediaHub } from '@/components/materials/StudyEncyclopediaHub';
 import { languageTracks } from '@/data/languages';
 import { QuizCategory } from '@/types/quiz';
+
+const ModuleLoadingCard = () => (
+  <div className="card-pop p-8 bg-white text-center space-y-2 animate-pulse">
+    <div className="w-10 h-10 rounded-xl bg-yellow-300 border-2 border-slate-900 mx-auto" />
+    <p className="text-xs font-black text-slate-700">Memuat modul belajar...</p>
+  </div>
+);
+
+const TenseMatrixBuilder = dynamic(
+  () => import('@/components/tenses/TenseMatrixBuilder').then((m) => m.TenseMatrixBuilder),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const TimelineComparison = dynamic(
+  () => import('@/components/tenses/TimelineComparison').then((m) => m.TimelineComparison),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const MasterTenseTable = dynamic(
+  () => import('@/components/tenses/MasterTenseTable').then((m) => m.MasterTenseTable),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const VerbalVsNominalHub = dynamic(
+  () => import('@/components/rules/VerbalVsNominalHub').then((m) => m.VerbalVsNominalHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const AdvancedGrammarHub = dynamic(
+  () => import('@/components/grammar/AdvancedGrammarHub').then((m) => m.AdvancedGrammarHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const MnemonicCards = dynamic(
+  () => import('@/components/rules/MnemonicCards').then((m) => m.MnemonicCards),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const QuickFlashcards = dynamic(
+  () => import('@/components/flashcards/QuickFlashcards').then((m) => m.QuickFlashcards),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const UnifiedPracticeHub = dynamic(
+  () => import('@/components/quiz/UnifiedPracticeHub').then((m) => m.UnifiedPracticeHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const CPNSSimulationHub = dynamic(
+  () => import('@/components/cpns/CPNSSimulationHub').then((m) => m.CPNSSimulationHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const UpcomingLanguageView = dynamic(
+  () => import('@/components/language/UpcomingLanguageView').then((m) => m.UpcomingLanguageView),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const UserNotesModal = dynamic(
+  () => import('@/components/notes/UserNotesModal').then((m) => m.UserNotesModal)
+);
+const ExternalResourcesHub = dynamic(
+  () => import('@/components/resources/ExternalResourcesHub').then((m) => m.ExternalResourcesHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const StudyEncyclopediaHub = dynamic(
+  () => import('@/components/materials/StudyEncyclopediaHub').then((m) => m.StudyEncyclopediaHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
+const IELTSMasteryHub = dynamic(
+  () => import('@/components/ielts/IELTSMasteryHub').then((m) => m.IELTSMasteryHub),
+  { loading: () => <ModuleLoadingCard /> }
+);
 
 import {
   RiArrowLeftLine,
@@ -43,6 +94,7 @@ type LearningLessonId =
   | 'memory-mnemonics'
   | 'memory-flashcards'
   | 'reading-awl'
+  | 'reading-ielts'
   | 'reading-resources';
 
 interface LearningLesson {
@@ -62,7 +114,7 @@ const LEARNING_CHAPTERS: {
   { id: 'tenses', badge: 'Bab 1', title: '16 Tenses & Waktu', color: 'bg-yellow-300', icon: RiTimeLine },
   { id: 'grammar', badge: 'Bab 2', title: '37 Topik Grammar', color: 'bg-sky-200', icon: RiLayoutGridLine },
   { id: 'memory', badge: 'Bab 3', title: 'Hafalan Cepat', color: 'bg-pink-200', icon: RiSparklingFill },
-  { id: 'reading', badge: 'Bab 4', title: 'Reading & Referensi', color: 'bg-amber-200', icon: RiArticleLine }
+  { id: 'reading', badge: 'Bab 4', title: 'Reading, IELTS & Web', color: 'bg-amber-200', icon: RiArticleLine }
 ];
 
 const LEARNING_LESSONS: LearningLesson[] = [
@@ -74,7 +126,8 @@ const LEARNING_LESSONS: LearningLesson[] = [
   { id: 'memory-mnemonics', chapter: 'memory', stepCode: '3.1', label: '6 Jembatan Keledai' },
   { id: 'memory-flashcards', chapter: 'memory', stepCode: '3.2', label: 'Kartu Flashcards' },
   { id: 'reading-awl', chapter: 'reading', stepCode: '4.1', label: 'Strategi Reading & 50 AWL' },
-  { id: 'reading-resources', chapter: 'reading', stepCode: '4.2', label: 'Referensi Web Inggris Gratis' }
+  { id: 'reading-ielts', chapter: 'reading', stepCode: '4.2', label: 'IELTS Writing, T/F/NG & Speaking' },
+  { id: 'reading-resources', chapter: 'reading', stepCode: '4.3', label: 'Referensi Web Inggris Gratis' }
 ];
 
 export default function HomePage() {
@@ -250,7 +303,7 @@ export default function HomePage() {
                   className="btn-pop px-4 py-2.5 rounded-xl bg-pink-400 hover:bg-pink-500 text-white text-xs font-black transition shrink-0 flex items-center justify-center gap-1.5 cursor-pointer border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b]"
                 >
                   <RiFileList3Line className="w-4 h-4" />
-                  <span>Pindah ke Bank Soal (509)</span>
+                  <span>Pindah ke Bank Soal (539)</span>
                 </button>
               </div>
 
@@ -327,6 +380,7 @@ export default function HomePage() {
               {activeLesson.id === 'memory-mnemonics' && <MnemonicCards />}
               {activeLesson.id === 'memory-flashcards' && <QuickFlashcards />}
               {activeLesson.id === 'reading-awl' && <StudyEncyclopediaHub scope="english" />}
+              {activeLesson.id === 'reading-ielts' && <IELTSMasteryHub />}
               {activeLesson.id === 'reading-resources' && <ExternalResourcesHub scope="english" />}
             </div>
 
@@ -343,7 +397,7 @@ export default function HomePage() {
                 </button>
               ) : (
                 <span className="text-xs font-bold text-slate-500">
-                  Awal materi Bahasa Inggris (Langkah 1/9)
+                  Awal materi Bahasa Inggris (Langkah 1/{LEARNING_LESSONS.length})
                 </span>
               )}
 
@@ -363,7 +417,7 @@ export default function HomePage() {
                   className="btn-pop px-5 py-2.5 rounded-xl bg-pink-400 hover:bg-pink-500 text-white text-xs sm:text-sm font-black border-2 border-slate-900 shadow-[3px_3px_0px_0px_#26324b] cursor-pointer flex items-center gap-1.5"
                 >
                   <RiFileList3Line className="w-4 h-4" />
-                  <span>Selesai Materi! Mulai Bank Soal (509)</span>
+                  <span>Selesai Materi! Mulai Bank Soal (539)</span>
                   <RiArrowRightLine className="w-4 h-4" />
                 </button>
               )}
@@ -385,7 +439,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-                  Bank 509 Soal Bahasa Inggris &amp; TOEFL ITP
+                  Bank 539 Soal Bahasa Inggris, TOEFL ITP &amp; BUMN AKHLAK
                 </h1>
               </div>
 

@@ -42,7 +42,7 @@ export function LandingPerkenalan({
             </h1>
 
             <p className="text-slate-700 text-sm sm:text-base font-bold leading-relaxed max-w-2xl">
-              Materi dan latihan soal dipisahkan ke halaman masing-masing agar nyaman dipelajari selangkah demi selangkah — mulai dari 16 Tenses, 37 Topik Grammar TOEFL ITP, Bank 509 Soal Inggris, hingga Simulasi SKD CPNS 110 Soal.
+              Materi dan latihan soal dipisahkan ke halaman masing-masing agar nyaman dipelajari selangkah demi selangkah — mulai dari 16 Tenses, 37 Topik Grammar TOEFL ITP, IELTS Writing &amp; Speaking, Bank 539 Soal (termasuk BUMN AKHLAK), hingga Simulasi SKD CPNS 110 Soal + Figural SVG.
             </p>
 
             {/* 3 Tombol Tujuan Utama */}
@@ -69,7 +69,7 @@ export function LandingPerkenalan({
                 className="btn-pop px-5 py-3 rounded-2xl bg-pink-400 hover:bg-pink-500 text-white text-xs sm:text-sm font-black flex items-center gap-2 cursor-pointer border-[3px] border-slate-900 shadow-[3px_3px_0px_0px_#26324b]"
               >
                 <RiFileList3Line className="w-4 h-4" />
-                <span>2. Bank Soal Inggris (509)</span>
+                <span>2. Bank Soal &amp; AKHLAK (539)</span>
               </button>
 
               <button
@@ -93,8 +93,8 @@ export function LandingPerkenalan({
               <span className="text-xs font-black text-slate-800">Topik Grammar &amp; 16 Tenses</span>
             </div>
             <div className="p-4 rounded-2xl bg-pink-100 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#26324b] flex flex-col lg:flex-row lg:items-center lg:justify-between">
-              <span className="text-2xl sm:text-3xl font-black text-slate-900 font-display">509</span>
-              <span className="text-xs font-black text-slate-800">Bank Soal Bahasa Inggris</span>
+              <span className="text-2xl sm:text-3xl font-black text-slate-900 font-display">539</span>
+              <span className="text-xs font-black text-slate-800">Bank Soal Inggris &amp; AKHLAK</span>
             </div>
             <div className="p-4 rounded-2xl bg-emerald-100 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#26324b] flex flex-col lg:flex-row lg:items-center lg:justify-between">
               <span className="text-2xl sm:text-3xl font-black text-slate-900 font-display">110</span>
@@ -141,7 +141,7 @@ export function LandingPerkenalan({
                 </li>
                 <li className="flex items-start gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <span>Bab 3 &amp; 4: Jembatan Keledai, Flashcards, Reading &amp; AWL</span>
+                  <span>Bab 3 &amp; 4: Jembatan Keledai, Flashcards, IELTS Writing/Speaking &amp; AWL</span>
                 </li>
               </ul>
             </div>
@@ -169,20 +169,20 @@ export function LandingPerkenalan({
                 <RiFileList3Line className="w-5 h-5 text-slate-900" />
               </div>
               <h3 className="text-xl font-black text-slate-900 font-display">
-                Bank Soal Inggris (509 Soal)
+                Bank Soal &amp; AKHLAK (539 Soal)
               </h3>
               <ul className="space-y-1.5 text-xs font-bold text-slate-800">
                 <li className="flex items-start gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-pink-700 shrink-0 mt-0.5" />
-                  <span><strong>TOEFL Structure (209 Soal)</strong> dengan Filter 37 Topik</span>
+                  <span><strong>TOEFL Structure (209 Soal)</strong> + Mini-Test 40 Soal &amp; Simulasi Skor 310–677</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-pink-700 shrink-0 mt-0.5" />
-                  <span>TOEFL Listening (Audio TTS), Reading, &amp; 16 Tenses</span>
+                  <span><strong>BUMN Core Values AKHLAK (30)</strong> + Inggris BUMN, CPNS, IELTS</span>
                 </li>
                 <li className="flex items-start gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-pink-700 shrink-0 mt-0.5" />
-                  <span>Bahasa Inggris CPNS, BUMN, &amp; IELTS + Mode Ujian</span>
+                  <span>Radar Kelemahan Topik &amp; Mode &ldquo;Ulangi Soal Salah&rdquo; otomatis</span>
                 </li>
               </ul>
             </div>
@@ -223,7 +223,7 @@ export function LandingPerkenalan({
                 </li>
                 <li className="flex items-start gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
-                  <span>Buku Saku Materi TWK, TIU, TKP &amp; link latihan luar</span>
+                  <span>Variasi Paket A/B/C + 10 Soal Figural TIU Visual (SVG) &amp; Buku Saku SKD</span>
                 </li>
               </ul>
             </div>

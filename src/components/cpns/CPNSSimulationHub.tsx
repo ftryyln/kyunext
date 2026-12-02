@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
+import dynamic from 'next/dynamic';
 import { CPNSQuestion, CPNSSubtest } from '@/types/cpns';
 import { 
   buildCPNSQuestions, 
@@ -23,18 +24,70 @@ import {
   RiArrowLeftLine,
   RiSparklingFill,
   RiTrophyLine,
-  RiAlertLine
+  RiAlertLine,
+  RiShapesLine,
+  RiShuffleLine
 } from 'react-icons/ri';
-import { StudyEncyclopediaHub } from '@/components/materials/StudyEncyclopediaHub';
 import { playClickSound, playCorrectSound, playWrongSound } from '@/lib/sound';
+import {
+  CpnsSkdDraft,
+  saveDraft,
+  loadDraft,
+  clearDraft,
+  formatSavedTime
+} from '@/lib/session-cache';
 
-type CPNSTab = 'quiz' | 'dashboard' | 'bank' | 'portal' | 'materi';
+const StudyEncyclopediaHub = dynamic(
+  () => import('@/components/materials/StudyEncyclopediaHub').then((m) => m.StudyEncyclopediaHub),
+  { loading: () => <div className="card-pop p-6 bg-white text-xs font-black text-slate-700 animate-pulse">Memuat materi CPNS...</div> }
+);
+const FiguralSVGQuiz = dynamic(
+  () => import('@/components/cpns/FiguralSVGQuiz').then((m) => m.FiguralSVGQuiz),
+  { loading: () => <div className="card-pop p-6 bg-white text-xs font-black text-slate-700 animate-pulse">Memuat latihan Figural SVG...</div> }
+);
+
+const CPNS_DRAFT_KEY = 'cpns_skd_session';
+
+type CPNSTab = 'quiz' | 'dashboard' | 'bank' | 'portal' | 'materi' | 'figural';
+type CPNSPackage = 'A' | 'B' | 'C';
+
+function shuffleArray<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
 
 export function CPNSSimulationHub() {
   const [activeTab, setActiveTab] = useState<CPNSTab>('quiz');
+  const [activePackage, setActivePackage] = useState<CPNSPackage>('A');
+  const [packageSeed, setPackageSeed] = useState(0);
+  const [restoredQuestionIds, setRestoredQuestionIds] = useState<number[] | null>(null);
+  const [hydrated, setHydrated] = useState(false);
+  const [lastSavedAt, setLastSavedAt] = useState<string | null>(null);
   
   // Quiz State
-  const allQuestions = useMemo(() => buildCPNSQuestions(), []);
+  const baseQuestions = useMemo(() => buildCPNSQuestions(), []);
+  const allQuestions = useMemo(() => {
+    if (restoredQuestionIds && restoredQuestionIds.length > 0) {
+      const map = new Map(baseQuestions.map((q) => [q.id, q]));
+      const resolved = restoredQuestionIds.map((id) => map.get(id)).filter((q): q is CPNSQuestion => Boolean(q));
+      if (resolved.length > 0) return resolved;
+    }
+    if (activePackage === 'A') return baseQuestions;
+    const twk = shuffleArray(baseQuestions.filter((q) => q.subtest === 'TWK'));
+    const tiu = shuffleArray(baseQuestions.filter((q) => q.subtest === 'TIU'));
+    const tkp = shuffleArray(baseQuestions.filter((q) => q.subtest === 'TKP'));
+    if (activePackage === 'C') {
+      // Mini-Drill 30 Soal Cepat (10 TWK + 10 TIU + 10 TKP)
+      return [...twk.slice(0, 10), ...tiu.slice(0, 10), ...tkp.slice(0, 10)];
+    }
+    // Paket B: 110 Soal Acak per subtes
+    return [...twk, ...tiu, ...tkp];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [baseQuestions, activePackage, packageSeed, restoredQuestionIds]);
   const [filterSubtest, setFilterSubtest] = useState<CPNSSubtest | 'ALL'>('ALL');
   const [currentQuizIndex, setCurrentQuizIndex] = useState(0);
   const [userAnswers, setUserAnswers] = useState<Record<number, string>>({}); // { questionId: optionLetter }
@@ -43,6 +96,62 @@ export function CPNSSimulationHub() {
   const [timerSeconds, setTimerSeconds] = useState(officialPassingGrades.timeMinutes * 60);
   const [isTimerRunning, setIsTimerRunning] = useState(false);
   const [isTimeUp, setIsTimeUp] = useState(false);
+
+  // Restore last CPNS SKD session from local cache (survives offline / reload)
+  useEffect(() => {
+    const saved = loadDraft<CpnsSkdDraft>(CPNS_DRAFT_KEY);
+    if (saved) {
+      if (saved.activePackage) setActivePackage(saved.activePackage);
+      if (Array.isArray(saved.questionIds) && saved.questionIds.length > 0) {
+        setRestoredQuestionIds(saved.questionIds);
+      }
+      if (saved.filterSubtest) setFilterSubtest(saved.filterSubtest);
+      if (typeof saved.currentQuizIndex === 'number') setCurrentQuizIndex(saved.currentQuizIndex);
+      if (saved.userAnswers) setUserAnswers(saved.userAnswers);
+      if (typeof saved.isPracticeMode === 'boolean') setIsPracticeMode(saved.isPracticeMode);
+      if (typeof saved.timerSeconds === 'number' && saved.timerSeconds > 0) setTimerSeconds(saved.timerSeconds);
+      if (typeof saved.isTimeUp === 'boolean') setIsTimeUp(saved.isTimeUp);
+      if (saved.savedAt) setLastSavedAt(saved.savedAt);
+    }
+    setHydrated(true);
+  }, []);
+
+  // Auto-save answers & position whenever user interacts
+  useEffect(() => {
+    if (!hydrated) return;
+    if (Object.keys(userAnswers).length === 0 && currentQuizIndex === 0 && activePackage === 'A') return;
+    const now = new Date().toISOString();
+    saveDraft<CpnsSkdDraft>(CPNS_DRAFT_KEY, {
+      activePackage,
+      questionIds: allQuestions.map((q) => q.id),
+      filterSubtest,
+      currentQuizIndex,
+      userAnswers,
+      isPracticeMode,
+      timerSeconds,
+      isTimeUp,
+      savedAt: now
+    });
+    setLastSavedAt(now);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [userAnswers, currentQuizIndex, filterSubtest, isPracticeMode, activePackage, isTimeUp, hydrated]);
+
+  // Periodically cache remaining exam timer every 10s
+  useEffect(() => {
+    if (!hydrated || isPracticeMode || !isTimerRunning || timerSeconds % 10 !== 0) return;
+    saveDraft<CpnsSkdDraft>(CPNS_DRAFT_KEY, {
+      activePackage,
+      questionIds: allQuestions.map((q) => q.id),
+      filterSubtest,
+      currentQuizIndex,
+      userAnswers,
+      isPracticeMode,
+      timerSeconds,
+      isTimeUp,
+      savedAt: new Date().toISOString()
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timerSeconds]);
 
   // Bank Filter State
   const [bankSearch, setBankSearch] = useState('');
@@ -113,6 +222,22 @@ export function CPNSSimulationHub() {
     setActiveTab(tab);
   };
 
+  const handleSelectPackage = (pkg: CPNSPackage) => {
+    playClickSound();
+    clearDraft(CPNS_DRAFT_KEY);
+    setRestoredQuestionIds(null);
+    setLastSavedAt(null);
+    setActivePackage(pkg);
+    setPackageSeed((s) => s + 1);
+    setFilterSubtest('ALL');
+    setCurrentQuizIndex(0);
+    setUserAnswers({});
+    setManualShowExplanation({});
+    setIsTimeUp(false);
+    setIsTimerRunning(false);
+    setTimerSeconds(pkg === 'C' ? 30 * 60 : officialPassingGrades.timeMinutes * 60);
+  };
+
   const handleSubtestFilterChange = (sub: CPNSSubtest | 'ALL') => {
     playClickSound();
     setFilterSubtest(sub);
@@ -157,9 +282,11 @@ export function CPNSSimulationHub() {
 
   const handleResetExam = () => {
     playClickSound();
+    clearDraft(CPNS_DRAFT_KEY);
+    setLastSavedAt(null);
     setUserAnswers({});
     setCurrentQuizIndex(0);
-    setTimerSeconds(officialPassingGrades.timeMinutes * 60);
+    setTimerSeconds(activePackage === 'C' ? 30 * 60 : officialPassingGrades.timeMinutes * 60);
     setIsTimeUp(false);
     if (!isPracticeMode) {
       setIsTimerRunning(true);
@@ -216,7 +343,12 @@ export function CPNSSimulationHub() {
               Latihan Mandiri & Simulasi SKD CPNS
             </h2>
             <p className="text-slate-300 text-xs sm:text-sm font-medium leading-relaxed">
-              Paket latihan <strong>110 Soal</strong> (30 TWK • 35 TIU • 45 TKP) untuk belajar mandiri dan bareng teman-teman, lengkap dengan kunci pembahasan, timer 100 menit, dan kalkulasi passing grade.
+              Paket latihan <strong>110 Soal 100% Unik</strong> (30 TWK • 35 TIU • 45 TKP) dengan auto-save offline, kunci pembahasan, timer 100 menit, dan kalkulasi passing grade.
+              {lastSavedAt ? (
+                <span className="ml-2 inline-block px-2 py-0.5 rounded-md bg-emerald-400/20 text-emerald-200 border border-emerald-400/40 text-[11px] font-bold">
+                  ✓ Progres tersimpan ({formatSavedTime(lastSavedAt)})
+                </span>
+              ) : null}
             </p>
           </div>
 
@@ -298,6 +430,19 @@ export function CPNSSimulationHub() {
             <RiBookOpenLine className="w-4 h-4" />
             <span>5. Rangkuman Materi Wawasan</span>
           </button>
+
+          <button
+            type="button"
+            onClick={() => handleTabChange('figural')}
+            className={`px-4 py-2.5 rounded-xl border-2 border-slate-900 font-black text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer ${
+              activeTab === 'figural'
+                ? 'bg-purple-300 text-slate-950 shadow-[3px_3px_0px_0px_#26324b] scale-105'
+                : 'bg-slate-800 text-slate-200 hover:bg-slate-700 border-slate-700'
+            }`}
+          >
+            <RiShapesLine className="w-4 h-4" />
+            <span>6. Figural TIU (10 SVG)</span>
+          </button>
         </div>
       </div>
 
@@ -329,6 +474,34 @@ export function CPNSSimulationHub() {
               >
                 Buka Materi Lengkap
               </button>
+            </div>
+          </div>
+
+          {/* Pilihan Paket Tryout (Paket A / B Acak / C Mini-Drill 30) */}
+          <div className="bg-amber-50 border-2 border-slate-900 rounded-2xl p-4 shadow-[3px_3px_0px_0px_#26324b] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-black text-slate-900">
+              <RiShuffleLine className="w-4 h-4 text-amber-700 shrink-0" />
+              <span>Variasi Paket Tryout ({allQuestions.length} Soal Aktif):</span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { id: 'A' as const, label: 'Paket A: Standar (110 Soal)' },
+                { id: 'B' as const, label: 'Paket B: Acak Baru (110 Soal)' },
+                { id: 'C' as const, label: 'Paket C: Mini-Drill (30 Soal • 30 mnt)' }
+              ].map((pkg) => (
+                <button
+                  key={pkg.id}
+                  type="button"
+                  onClick={() => handleSelectPackage(pkg.id)}
+                  className={`px-3 py-1.5 rounded-xl border-2 border-slate-900 text-xs font-black cursor-pointer transition ${
+                    activePackage === pkg.id
+                      ? 'bg-yellow-300 text-slate-950 shadow-[2px_2px_0px_0px_#26324b]'
+                      : 'bg-white text-slate-700 hover:bg-slate-100'
+                  }`}
+                >
+                  {pkg.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -504,7 +677,7 @@ export function CPNSSimulationHub() {
                             ? 'UUD 1945, TAP MPR No. I/2003 & Modul Kebangsaan BPIP'
                             : currentQuestion.subtest === 'TIU'
                             ? 'Introduction to Logic (Irving M. Copi) & Standar Kisi-Kisi TIU BKN'
-                            : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 674/2026 (BerAKHLAK)'
+                            : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 321/2024 (BerAKHLAK)'
                         )}
                       </p>
                     </div>
@@ -551,7 +724,7 @@ export function CPNSSimulationHub() {
                     <div className="mt-4 p-4 sm:p-5 bg-emerald-100/90 border-[3px] border-slate-900 rounded-2xl text-slate-900 text-xs sm:text-sm space-y-3 shadow-[3px_3px_0px_0px_#26324b]">
                       <div className="font-black flex items-center gap-2 text-emerald-950">
                         <RiLightbulbFlashLine className="w-5 h-5 text-emerald-700" />
-                        <span>Kunci Jawaban Resmi:</span>
+                        <span>Kunci Jawaban &amp; Pembahasan:</span>
                         <span className="px-2.5 py-0.5 bg-emerald-300 border-2 border-slate-900 rounded-lg font-black text-slate-950">
                           {currentQuestion.key}
                         </span>
@@ -572,7 +745,7 @@ export function CPNSSimulationHub() {
                                 ? 'UUD 1945, TAP MPR No. I/2003 & Modul Kebangsaan BPIP'
                                 : currentQuestion.subtest === 'TIU'
                                 ? 'Introduction to Logic (Irving M. Copi) & Standar Kisi-Kisi TIU BKN'
-                                : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 674/2026 (BerAKHLAK)'
+                                : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 321/2024 (BerAKHLAK)'
                             )}
                           </span>
                         </div>
@@ -713,7 +886,7 @@ export function CPNSSimulationHub() {
           {/* Top Info Banner */}
           <div className="bg-indigo-900 text-white rounded-3xl p-6 sm:p-7 border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#26324b] space-y-2">
             <span className="inline-block px-3 py-1 bg-yellow-400 text-slate-950 font-black text-xs rounded-full border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b]">
-              KEPUTUSAN MENPAN-RB NO. 674 TAHUN 2026
+              KEPUTUSAN MENPAN-RB NO. 321 TAHUN 2024
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white">
               Evaluasi Nilai Ambang Batas SKD (110 Soal CAT)
@@ -823,7 +996,7 @@ export function CPNSSimulationHub() {
                   Grafik Perolehan Skor vs Ambang Batas Resmi
                 </h4>
                 <p className="text-xs font-medium text-slate-600 mt-1">
-                  Evaluasi aktual capaian poin Anda dibandingkan batas kelulusan nasional KepmenPANRB No. 674/2026.
+                  Evaluasi aktual capaian poin Anda dibandingkan batas kelulusan nasional KepmenPANRB No. 321/2024.
                 </p>
               </div>
 
@@ -911,7 +1084,7 @@ export function CPNSSimulationHub() {
                   Tabel Ambang Batas Jalur Formasi CPNS 2026
                 </h4>
                 <p className="text-xs font-medium text-slate-600 mt-1">
-                  Ketentuan resmi penetapan nilai ambang batas berdasarkan KepmenPANRB No. 674/2026.
+                  Ketentuan resmi penetapan nilai ambang batas berdasarkan KepmenPANRB No. 321/2024.
                 </p>
               </div>
 
@@ -1036,7 +1209,7 @@ export function CPNSSimulationHub() {
                               ? 'UUD 1945, TAP MPR No. I/2003 & Modul Kebangsaan BPIP'
                               : q.subtest === 'TIU'
                               ? 'Introduction to Logic (Irving M. Copi) & Standar Kisi-Kisi TIU BKN'
-                              : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 674/2026 (BerAKHLAK)'
+                              : 'UU No. 20/2023 (ASN) & KepmenPAN-RB No. 321/2024 (BerAKHLAK)'
                           )}
                         </span>
                       </div>
@@ -1114,6 +1287,13 @@ export function CPNSSimulationHub() {
       {activeTab === 'materi' && (
         <div className="space-y-6">
           <StudyEncyclopediaHub scope="cpns" />
+        </div>
+      )}
+
+      {/* ================= SECTION 6: LATIHAN FIGURAL TIU (SVG) ================= */}
+      {activeTab === 'figural' && (
+        <div className="space-y-6">
+          <FiguralSVGQuiz />
         </div>
       )}
     </section>

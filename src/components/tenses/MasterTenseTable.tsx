@@ -152,16 +152,75 @@ export function MasterTenseTable() {
           </div>
         </div>
 
-        {/* Table View (100% Fit Selebar Kontainer, Tanpa Scrollbar Horizontal) */}
-        <div className="w-full overflow-hidden">
-          <table className="w-full table-fixed text-left border-collapse text-xs">
+        {/* Mobile Card View (< md) — Rapi Tanpa Teks Terpotong */}
+        <div className="md:hidden divide-y-2 divide-slate-200">
+          {filteredTenses.length === 0 ? (
+            <div className="p-8 text-center text-slate-500 font-bold text-xs">
+              Tidak ditemukan tenses yang cocok dengan kata kunci Anda.
+            </div>
+          ) : (
+            filteredTenses.map((tense) => (
+              <div
+                key={tense.id}
+                onClick={() => handleOpenDetail(tense)}
+                className="p-4 space-y-2.5 hover:bg-yellow-50/80 active:bg-yellow-100 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-display text-sm font-black text-slate-900">
+                      {tense.name}
+                    </span>
+                    {tense.priority && (
+                      <span className="text-[10px] font-black px-2 py-0.5 rounded-md bg-emerald-200 text-emerald-950 border border-slate-900 shadow-[1px_1px_0px_0px_#26324b]">
+                        Utama
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-[10px] font-black text-slate-500 shrink-0">
+                    Detail ➔
+                  </span>
+                </div>
+
+                <div className="px-3 py-2 rounded-xl bg-indigo-50 border border-indigo-200 font-mono font-black text-indigo-900 text-xs">
+                  {tense.formulaPos}
+                </div>
+
+                <p className="text-xs text-slate-700 font-medium leading-relaxed">
+                  {tense.function}
+                </p>
+
+                <p className="text-xs italic font-semibold text-slate-800 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
+                  &ldquo;{tense.exampleVerbal.en}&rdquo;
+                </p>
+
+                <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                  <span className="text-[10px] font-black uppercase text-slate-500 mr-0.5">
+                    Sinyal:
+                  </span>
+                  {tense.timeMarkers.slice(0, 4).map((marker, idx) => (
+                    <span
+                      key={idx}
+                      className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-lg bg-amber-100 text-slate-900 border border-slate-300"
+                    >
+                      {marker}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          )}
+        </div>
+
+        {/* Desktop Table View (>= md) */}
+        <div className="hidden md:block w-full overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left border-collapse text-xs">
             <thead>
               <tr className="bg-slate-900 text-white font-black uppercase tracking-wider text-[11px]">
-                <th className="p-3 sm:p-4 w-[20%]">Nama Tenses</th>
-                <th className="p-3 sm:p-4 w-[22%]">Rumus Positif (+)</th>
-                <th className="p-3 sm:p-4 w-[24%]">Fungsi Utama</th>
-                <th className="p-3 sm:p-4 w-[20%]">Contoh Kalimat</th>
-                <th className="p-3 sm:p-4 w-[14%]">Sinyal Waktu</th>
+                <th className="p-4 w-[18%]">Nama Tenses</th>
+                <th className="p-4 w-[20%]">Rumus Positif (+)</th>
+                <th className="p-4 w-[23%]">Fungsi Utama</th>
+                <th className="p-4 w-[21%]">Contoh Kalimat</th>
+                <th className="p-4 w-[18%]">Sinyal Waktu</th>
               </tr>
             </thead>
             <tbody className="divide-y-2 divide-slate-100 font-sans">
@@ -179,9 +238,9 @@ export function MasterTenseTable() {
                     className="hover:bg-yellow-50/80 transition-colors cursor-pointer group"
                   >
                     {/* 1. Nama Tenses */}
-                    <td className="p-3 sm:p-4 align-top">
+                    <td className="p-4 align-top">
                       <div className="flex items-center gap-1.5 flex-wrap">
-                        <span className="font-display text-xs sm:text-sm font-black text-slate-900 leading-tight">
+                        <span className="font-display text-sm font-black text-slate-900 leading-tight">
                           {tense.name}
                         </span>
                         {tense.priority && (
@@ -193,27 +252,36 @@ export function MasterTenseTable() {
                     </td>
 
                     {/* 2. Rumus Positif */}
-                    <td className="p-3 sm:p-4 align-top font-mono font-black text-indigo-900 text-xs sm:text-[13px] break-words">
+                    <td className="p-4 align-top font-mono font-black text-indigo-900 text-[13px]">
                       {tense.formulaPos}
                     </td>
 
                     {/* 3. Fungsi Utama */}
-                    <td className="p-3 sm:p-4 align-top text-slate-700 font-medium text-xs leading-snug">
+                    <td className="p-4 align-top text-slate-700 font-medium text-xs leading-snug">
                       <p className="line-clamp-3">
                         {tense.function}
                       </p>
                     </td>
 
                     {/* 4. Contoh Kalimat */}
-                    <td className="p-3 sm:p-4 align-top italic font-semibold text-slate-800 text-xs leading-snug">
+                    <td className="p-4 align-top italic font-semibold text-slate-800 text-xs leading-snug">
                       <p className="line-clamp-3">
                         &ldquo;{tense.exampleVerbal.en}&rdquo;
                       </p>
                     </td>
 
                     {/* 5. Sinyal Waktu */}
-                    <td className="p-3 sm:p-4 align-top text-slate-600 font-mono text-[11px] font-bold break-words">
-                      {tense.timeMarkers.slice(0, 3).join(', ')}
+                    <td className="p-4 align-top">
+                      <div className="flex flex-wrap gap-1">
+                        {tense.timeMarkers.slice(0, 3).map((marker, idx) => (
+                          <span
+                            key={idx}
+                            className="inline-block text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-amber-50 text-slate-800 border border-amber-200 whitespace-nowrap"
+                          >
+                            {marker}
+                          </span>
+                        ))}
+                      </div>
                     </td>
                   </tr>
                 ))

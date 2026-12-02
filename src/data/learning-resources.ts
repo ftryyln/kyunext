@@ -172,7 +172,7 @@ export const LEARNING_RESOURCES: LearningResource[] = [
     badge: 'Dokumen Negara Asli',
     badgeColor: 'bg-sky-200',
     description: 'Katalog hukum resmi untuk membaca langsung KepmenPANRB dan PermenPANRB terkait nilai ambang batas SKD, kisi-kisi materi, dan pembobotan nilai.',
-    highlights: ['File PDF resmi KepmenPANRB No. 674 Tahun 2026', 'Aturan afirmasi wilayah dan formasi khusus', 'Rincian kisi-kisi butir soal TWK, TIU, TKP']
+    highlights: ['File PDF resmi KepmenPANRB No. 321 Tahun 2024', 'Aturan afirmasi wilayah dan formasi khusus', 'Rincian kisi-kisi butir soal TWK, TIU, TKP']
   },
 
   // --- KATEGORI 4: BAHASA DUNIA LAINNYA ---
