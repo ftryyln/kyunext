@@ -45,7 +45,7 @@ const CATEGORY_TABS: CategoryTab[] = [
     id: 'foundation',
     name: '16 Tenses Dasar',
     badge: 'Fondasi Utama',
-    count: 50,
+    count: foundationQuizQuestions.length,
     description: 'Latihan penguasaan 16 tenses, rumus verbal-nominal, dan sinyal waktu.',
     color: 'bg-yellow-300'
   },
@@ -53,23 +53,23 @@ const CATEGORY_TABS: CategoryTab[] = [
     id: 'toefl_listening',
     name: 'TOEFL Listening',
     badge: 'Audio TTS',
-    count: 50,
+    count: toeflListeningQuestions.length,
     description: 'Short dialogues, conversations, dan academic talks dengan pemutar suara.',
     color: 'bg-sky-200'
   },
   {
     id: 'toefl_structure',
     name: 'TOEFL Structure',
-    badge: 'Structure & Written',
-    count: 40,
-    description: 'Inversi negatif, subjunctive, causative, parallelism, dan error identification.',
+    badge: '37 Topik Lengkap',
+    count: toeflStructureQuestions.length,
+    description: '209 soal Structure & Written Expression lengkap 37 topik tata bahasa akademik + inversi.',
     color: 'bg-purple-300'
   },
   {
     id: 'toefl_reading',
     name: 'TOEFL Reading',
     badge: 'Teks Bacaan',
-    count: 50,
+    count: toeflReadingQuestions.length,
     description: 'Main idea, unstated detail (NOT/EXCEPT), inference, dan vocabulary in context.',
     color: 'bg-amber-200'
   },
@@ -77,7 +77,7 @@ const CATEGORY_TABS: CategoryTab[] = [
     id: 'cpns',
     name: 'Bahasa Inggris CPNS',
     badge: 'Kedinasan BKN',
-    count: 50,
+    count: cpnsQuizQuestions.length,
     description: 'Bentuk pasif formal, conditionals, reported speech, dan kolokasi baku regulasi.',
     color: 'bg-emerald-300'
   },
@@ -85,7 +85,7 @@ const CATEGORY_TABS: CategoryTab[] = [
     id: 'bumn',
     name: 'Rekrutmen BUMN',
     badge: 'Tes Karir',
-    count: 50,
+    count: bumnQuizQuestions.length,
     description: 'Pola soal Error Recognition, Business Grammar, dan kosakata profesional.',
     color: 'bg-indigo-200'
   },
@@ -93,11 +93,16 @@ const CATEGORY_TABS: CategoryTab[] = [
     id: 'ielts',
     name: 'IELTS Academic',
     badge: 'Internasional',
-    count: 50,
+    count: ieltsQuizQuestions.length,
     description: 'Struktur kalimat kompleks, nominalisation, dan kolokasi akademis.',
     color: 'bg-pink-300'
   }
 ];
+
+const TOTAL_ENGLISH_QUESTIONS = CATEGORY_TABS.reduce((sum, tab) => sum + tab.count, 0);
+
+const getDefaultTimerSeconds = (questionCount: number) =>
+  Math.max(300, Math.round(questionCount * 37.5));
 
 interface UnifiedPracticeHubProps {
   onOpenCPNSSimulation?: () => void;
@@ -105,12 +110,13 @@ interface UnifiedPracticeHubProps {
 
 export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubProps = {}) {
   const [activeCategory, setActiveCategory] = useState<QuizCategory>('foundation');
+  const [selectedTopic, setSelectedTopic] = useState<string>('all');
   const [currentIdx, setCurrentIdx] = useState(0);
   const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
   const [bookmarked, setBookmarked] = useState<Record<string, boolean>>({});
   const [mode, setMode] = useState<'study' | 'exam'>('study');
   const [isSubmitted, setIsSubmitted] = useState(false);
-  const [timerSeconds, setTimerSeconds] = useState(1500);
+  const [timerSeconds, setTimerSeconds] = useState(getDefaultTimerSeconds(foundationQuizQuestions.length));
   const [showNumberDrawer, setShowNumberDrawer] = useState(false);
   const [showTranscript, setShowTranscript] = useState(false);
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -137,7 +143,25 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
     }
   };
 
-  const currentQuestions = getQuestions(activeCategory);
+  const rawCategoryQuestions = getQuestions(activeCategory);
+
+  // Build ordered unique topics for TOEFL Structure 37-topic filter
+  const structureTopics = activeCategory === 'toefl_structure'
+    ? Array.from(new Set(rawCategoryQuestions.map((item) => item.grammarFocus))).sort((a, b) => {
+        const numA = parseInt(a, 10);
+        const numB = parseInt(b, 10);
+        if (!Number.isNaN(numA) && !Number.isNaN(numB)) return numA - numB;
+        if (!Number.isNaN(numA)) return -1;
+        if (!Number.isNaN(numB)) return 1;
+        return a.localeCompare(b);
+      })
+    : [];
+
+  const currentQuestions =
+    activeCategory === 'toefl_structure' && selectedTopic !== 'all'
+      ? rawCategoryQuestions.filter((item) => item.grammarFocus === selectedTopic)
+      : rawCategoryQuestions;
+
   const q = currentQuestions[currentIdx] || currentQuestions[0];
   const isAnswered = selectedAnswers[currentIdx] !== undefined;
   const userAnswer = selectedAnswers[currentIdx];
@@ -202,10 +226,24 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
   const switchCategory = (cat: QuizCategory) => {
     playClickSound();
     setActiveCategory(cat);
+    setSelectedTopic('all');
     setCurrentIdx(0);
     setSelectedAnswers({});
     setIsSubmitted(false);
-    setTimerSeconds(1500);
+    setTimerSeconds(getDefaultTimerSeconds(getQuestions(cat).length));
+  };
+
+  const handleSelectTopic = (topic: string) => {
+    playClickSound();
+    setSelectedTopic(topic);
+    setCurrentIdx(0);
+    setSelectedAnswers({});
+    setIsSubmitted(false);
+    const nextList =
+      topic === 'all'
+        ? rawCategoryQuestions
+        : rawCategoryQuestions.filter((item) => item.grammarFocus === topic);
+    setTimerSeconds(getDefaultTimerSeconds(nextList.length));
   };
 
   const handleSelectOption = (optIdx: number) => {
@@ -253,7 +291,7 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
     setSelectedAnswers({});
     setCurrentIdx(0);
     setIsSubmitted(false);
-    setTimerSeconds(1500);
+    setTimerSeconds(getDefaultTimerSeconds(currentQuestions.length));
   };
 
   const handleSubmitExam = () => {
@@ -292,7 +330,7 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
       {/* Header Modul */}
       <div className="space-y-1">
         <div className="inline-block bg-pink-300 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] px-3 py-0.5 rounded-xl text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
-          Kategori 2: Latihan Ujian Mandiri & TOEFL ITP (330+ Soal)
+          Kategori 2: Latihan Ujian Mandiri & TOEFL ITP ({TOTAL_ENGLISH_QUESTIONS} Soal)
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
           Bank Soal & Simulasi Ujian Bahasa
@@ -367,6 +405,38 @@ export function UnifiedPracticeHub({ onOpenCPNSSimulation }: UnifiedPracticeHubP
               <span>Buka Simulasi 110 Soal</span>
               <RiArrowRightLine className="w-4 h-4" />
             </button>
+          </div>
+        )}
+
+        {/* Filter 37 Topik Khusus TOEFL Structure & Written Expression */}
+        {activeCategory === 'toefl_structure' && structureTopics.length > 0 && (
+          <div className="p-4 rounded-2xl bg-purple-50 border-2 border-slate-900 shadow-[3px_3px_0px_0px_#26324b] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="space-y-0.5">
+              <span className="text-[10px] font-black uppercase px-2 py-0.5 rounded-md bg-purple-300 text-slate-950 border border-slate-900 inline-block">
+                Filter 37 Topik Structure &amp; Written Expression
+              </span>
+              <p className="text-xs text-slate-700 font-bold">
+                Latih seluruh {rawCategoryQuestions.length} soal sekaligus atau pilih topik tata bahasa tertentu:
+              </p>
+            </div>
+            <select
+              aria-label="Filter topik TOEFL Structure"
+              value={selectedTopic}
+              onChange={(e) => handleSelectTopic(e.target.value)}
+              className="px-3.5 py-2 rounded-xl bg-white border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] text-xs font-black text-slate-900 cursor-pointer max-w-full sm:w-72"
+            >
+              <option value="all">
+                Semua Topik ({rawCategoryQuestions.length} Soal)
+              </option>
+              {structureTopics.map((topic) => {
+                const topicCount = rawCategoryQuestions.filter((item) => item.grammarFocus === topic).length;
+                return (
+                  <option key={topic} value={topic}>
+                    {topic} ({topicCount} soal)
+                  </option>
+                );
+              })}
+            </select>
           </div>
         )}
 

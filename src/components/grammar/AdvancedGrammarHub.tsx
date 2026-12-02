@@ -9,12 +9,24 @@ import {
   RiLinksLine, 
   RiChatQuoteLine,
   RiLightbulbFlashLine,
-  RiArrowRightLine
+  RiArrowRightLine,
+  RiLayoutGridLine,
+  RiNodeTree,
+  RiScales3Line,
+  RiBookmark3Line
 } from 'react-icons/ri';
 import { AudioSpeakerButton } from '@/components/common/AudioSpeakerButton';
+import { ExtendedGrammarTabs, ExtendedGrammarTab } from '@/components/grammar/ExtendedGrammarTabs';
 import { playClickSound } from '@/lib/sound';
 
-type GrammarTab = 'passive' | 'conditionals' | 'modals' | 'gerund' | 'connectors' | 'reported';
+type GrammarTab =
+  | 'passive'
+  | 'conditionals'
+  | 'modals'
+  | 'gerund'
+  | 'connectors'
+  | 'reported'
+  | ExtendedGrammarTab;
 
 interface GrammarNavTab {
   id: GrammarTab;
@@ -66,6 +78,34 @@ const TABS: GrammarNavTab[] = [
     badge: 'Pergeseran Tenses',
     icon: RiChatQuoteLine,
     color: 'bg-amber-300'
+  },
+  {
+    id: 'sentence_core',
+    title: 'Pola Kalimat & S-V',
+    badge: 'S-V-O-C, Transitif, Anti-Redundan',
+    icon: RiLayoutGridLine,
+    color: 'bg-indigo-200'
+  },
+  {
+    id: 'clauses_adv',
+    title: '3 Klausa & Reduksi',
+    badge: 'Noun, Adjective, Adverbial',
+    icon: RiNodeTree,
+    color: 'bg-fuchsia-200'
+  },
+  {
+    id: 'subjunctive_comp',
+    title: 'Subjunctive & Banding',
+    badge: 'Wish, Like/As, Superlative',
+    icon: RiScales3Line,
+    color: 'bg-rose-200'
+  },
+  {
+    id: 'nouns_idioms',
+    title: 'Pronoun, Other & Idiom',
+    badge: 'Countable, Either, Make/Do',
+    icon: RiBookmark3Line,
+    color: 'bg-teal-200'
   }
 ];
 
@@ -83,18 +123,18 @@ export function AdvancedGrammarHub() {
       {/* Header Modul */}
       <div className="space-y-1">
         <div className="inline-block bg-sky-200 border-2 border-slate-900 shadow-[2px_2px_0px_0px_#26324b] px-3 py-0.5 rounded-xl text-xs font-black text-slate-900 uppercase tracking-wider mb-1">
-          Tata Bahasa Lanjutan (Di Luar 16 Tenses)
+          Tata Bahasa Lanjutan — Lengkap 37 Topik Grammar
         </div>
         <h2 className="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight font-display">
-          Konsep Esensial Bahasa Inggris
+          Konsep Esensial Bahasa Inggris (Ringkas &amp; Mudah Diingat)
         </h2>
         <p className="text-slate-600 text-xs sm:text-sm font-bold mt-1 max-w-3xl leading-relaxed">
-          Struktur kalimat lengkap yang sering muncul dalam ujian resmi (TOEFL, CPNS, BUMN, IELTS) dan percakapan nyata: Kalimat Pasif, Pengandaian, Modal Lampau, Gerund, Konektor, dan Kalimat Tidak Langsung.
+          Seluruh materi penyokong 37 topik soal TOEFL, CPNS, BUMN, &amp; IELTS disajikan dalam kartu perbandingan singkat (Benar vs Salah), jembatan keledai, dan contoh audio: Pasif, Kondisional, Modal, Gerund, Konektor, 3 Klausa, Subjunctive/Wish, Perbandingan, Agreement, hingga Make vs Do.
         </p>
       </div>
 
-      {/* Tabs Pilihan Materi */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+      {/* Tabs Pilihan Materi (10 Tab 2x5) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
         {TABS.map((tab) => {
           const isActive = tab.id === activeTab;
           const Icon = tab.icon;
@@ -631,6 +671,14 @@ export function AdvancedGrammarHub() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* TAB 7–10: MATERI LENGKAP 37 TOPIK (POLA KALIMAT, 3 KLAUSA, SUBJUNCTIVE/BANDING, PRONOUN/IDIOM) */}
+        {(activeTab === 'sentence_core' ||
+          activeTab === 'clauses_adv' ||
+          activeTab === 'subjunctive_comp' ||
+          activeTab === 'nouns_idioms') && (
+          <ExtendedGrammarTabs activeTab={activeTab} />
         )}
 
       </div>

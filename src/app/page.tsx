@@ -194,7 +194,7 @@ export default function HomePage() {
                 <p className="text-slate-700 text-sm sm:text-base font-bold mt-2 max-w-3xl leading-relaxed">
                   {currentLanguageId === 'en' ? (
                     <>
-                      Selamat datang di ruang pembelajaran Bahasa Inggris! Materi di bawah telah dikelompokkan ke dalam <strong>2 Pilar Utama</strong>: Konsep Tata Bahasa (16 Tenses, Matriks 4x4, Aturan ANA, Flashcards) dan Latihan Ujian Resmi (Bank 250 Soal BUMN, CPNS, TOEFL, & IELTS).
+                      Selamat datang di ruang pembelajaran Bahasa Inggris! Materi di bawah telah dikelompokkan ke dalam <strong>2 Pilar Utama</strong>: Konsep Tata Bahasa (16 Tenses, Matriks 4x4, Aturan ANA, Flashcards) dan Latihan Ujian Resmi (Bank 500+ Soal BUMN, CPNS, TOEFL ITP 37 Topik, &amp; IELTS).
                     </>
                   ) : (
                     selectedTrack.description
@@ -246,7 +246,7 @@ export default function HomePage() {
                       }`}
                     >
                       <RiFileList3Line className="w-4 h-4" />
-                      <span>2. Latihan Soal Inggris (330+)</span>
+                      <span>2. Latihan Soal Inggris (500+)</span>
                     </button>
                   </div>
                 </div>
@@ -317,7 +317,7 @@ export default function HomePage() {
                     onClick={() => scrollTo('latihan-soal', 'exams')}
                     className="px-2.5 py-1 rounded-xl bg-yellow-300 border border-slate-900 hover:bg-yellow-400 text-slate-900 font-black shadow-[1px_1px_0px_0px_#26324b]"
                   >
-                    Bank 330+ Soal
+                    Bank 500+ Soal
                   </button>
                   <button
                     type="button"
@@ -359,7 +359,7 @@ export default function HomePage() {
                           </h2>
                         </div>
                         <p className="text-sm font-bold text-slate-700 leading-relaxed max-w-3xl">
-                          Pelajari logika 16 tenses melalui matriks 4 waktu × 4 sifat peristiwa, komparasi garis waktu, aturan verbal vs nominal, serta tata bahasa esensial lengkap (kalimat pasif, pengandaian & inversi, modal perfect, gerund vs infinitive, konektor klausa, dan reported speech).
+                          Pelajari logika 16 tenses melalui matriks 4 waktu × 4 sifat peristiwa, komparasi garis waktu, aturan verbal vs nominal, serta ringkasan mudah diingat untuk seluruh 37 topik tata bahasa (S-V-O-C, Agreement, 3 Jenis Klausa, Pasif, Kondisional &amp; Inversi, Subjunctive/Wish, Perbandingan, Gerund, Countable, Other/Either, hingga Make vs Do).
                         </p>
                       </div>
 
@@ -418,7 +418,7 @@ export default function HomePage() {
                             Bagian 2
                           </span>
                           <h2 className="text-2xl sm:text-3xl font-black text-slate-900 font-display">
-                            Latihan Ujian Mandiri: 330+ Soal Latihan & TOEFL ITP
+                            Latihan Ujian Mandiri: 500+ Soal Latihan &amp; TOEFL ITP
                           </h2>
                         </div>
                         <p className="text-sm font-bold text-slate-700 leading-relaxed max-w-3xl">

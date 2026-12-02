@@ -118,7 +118,7 @@ export function LandingPerkenalan({ onSelectLanguageAndEnter, onEnterCPNS }: Lan
               className="p-5 rounded-3xl bg-pink-200 border-[3px] border-slate-900 shadow-[5px_5px_0px_0px_#26324b] text-center hover:translate-x-[2px] hover:translate-y-[2px] transition-all cursor-pointer"
             >
               <span className="block text-3xl sm:text-5xl font-black text-slate-900 font-display">
-                330+
+                500+
               </span>
               <span className="text-xs sm:text-sm font-black text-slate-900 mt-1 block font-display">
                 Bank Soal
@@ -201,7 +201,7 @@ export function LandingPerkenalan({ onSelectLanguageAndEnter, onEnterCPNS }: Lan
                 </div>
                 <div className="flex items-center gap-2">
                   <RiCheckDoubleFill className="w-4 h-4 text-emerald-700 shrink-0" />
-                  <span>330+ Soal Latihan Mandiri & TOEFL ITP (Listening Audio TTS, Structure, Reading)</span>
+                  <span>500+ Soal Latihan Mandiri &amp; TOEFL ITP (Listening Audio TTS, Structure 37 Topik, Reading)</span>
                 </div>
               </div>
             </div>
@@ -486,7 +486,7 @@ export function LandingPerkenalan({ onSelectLanguageAndEnter, onEnterCPNS }: Lan
                   Pilar Kedua
                 </span>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 font-display">
-                  Latihan Ujian Mandiri & TOEFL ITP (330+ Soal)
+                  Latihan Ujian Mandiri &amp; TOEFL ITP (500+ Soal)
                 </h3>
               </div>
             </div>

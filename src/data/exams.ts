@@ -8,7 +8,7 @@ export const examTracks: ExamTrack[] = [
     targetExam: 'Rekrutmen Bersama BUMN (FHCI)',
     group: 'career',
     languageId: 'en',
-    totalQuests: 30,
+    totalQuests: 50,
     status: 'active',
     tierBadge: '[STATE RECRUITMENT RAID]',
     accentColor: {
@@ -46,7 +46,7 @@ export const examTracks: ExamTrack[] = [
     targetExam: 'TOEFL ITP / PBT Official Score 500-600+',
     group: 'academic',
     languageId: 'en',
-    totalQuests: 50,
+    totalQuests: 209,
     status: 'active',
     tierBadge: '[TIER-S ACADEMIC RAID]',
     accentColor: {
@@ -65,7 +65,7 @@ export const examTracks: ExamTrack[] = [
     targetExam: 'IELTS Academic Band 6.5 - 8.0+',
     group: 'academic',
     languageId: 'en',
-    totalQuests: 20,
+    totalQuests: 50,
     status: 'active',
     tierBadge: '[GLOBAL CITIZEN TRIAL]',
     accentColor: {

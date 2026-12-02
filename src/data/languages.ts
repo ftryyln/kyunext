@@ -29,7 +29,7 @@ export const languageTracks: LanguageTrack[] = [
     code: 'EN',
     status: 'active',
     badge: 'Tersedia Lengkap',
-    description: 'Pusat pembelajaran tata bahasa 16 Tenses terpadu serta bank 200 soal latihan ujian resmi CPNS, Rekrutmen BUMN, TOEFL ITP, dan IELTS Academic.',
+    description: 'Pusat pembelajaran tata bahasa 16 Tenses terpadu serta bank 500+ soal latihan ujian resmi CPNS, Rekrutmen BUMN, TOEFL ITP (37 topik Structure), dan IELTS Academic.',
     learningModules: [
       {
         title: 'Logika Rumus 4×4',
@@ -78,8 +78,8 @@ export const languageTracks: LanguageTrack[] = [
       },
       {
         name: 'TOEFL Structure',
-        description: '50 soal pola inversi, subjunctive mood, causative, parallelism, dan agreement.',
-        questionCount: 50,
+        description: '209 soal Structure & Written Expression lengkap 37 topik tata bahasa akademik + inversi.',
+        questionCount: 209,
         status: 'available'
       },
       {

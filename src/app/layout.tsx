@@ -9,7 +9,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: "KyuNext // Platform Belajar Bahasa & Latihan Tes Resmi (BUMN, CPNS, TOEFL, IELTS)",
-  description: "Platform belajar bahasa terpadu & bank latihan 250 soal ujian resmi: Seleksi CPNS, Rekrutmen BUMN, TOEFL ITP, IELTS Academic, dan 16 Tenses Matrix.",
+  description: "Platform belajar bahasa terpadu & bank latihan 500+ soal ujian resmi: Seleksi CPNS, Rekrutmen BUMN, TOEFL ITP (37 Topik Structure), IELTS Academic, dan 16 Tenses Matrix.",
   icons: {
     icon: "/kyunext-logo.svg",
     shortcut: "/kyunext-logo.svg",
